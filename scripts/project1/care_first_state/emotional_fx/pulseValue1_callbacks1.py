@@ -385,7 +385,7 @@ def _update_activity(scriptOp, now, dt):
 			# rather than freezing or snapping
 			_state['activity'] = max(0.0, _state['activity'] - dt * 0.5)
 	except Exception as e:
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 
 	return found
 

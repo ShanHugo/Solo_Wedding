@@ -14,15 +14,15 @@
    }
    {
       name = feeding_count
-      data_rle = 2 
+      data_rle = 0 
    }
    {
       name = feeding_warmth
-      data_rle = 0.16 
+      data_rle = 0 
    }
    {
       name = feed_source
-      data_rle = 1 
+      data_rle = 0 
    }
    {
       name = burst_line

@@ -82,7 +82,7 @@ def onCook(scriptOp):
 			_state['carrying'] = False
 			_state['placed'] = True
 	except Exception as e:
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 
 	for name, val in [
 		('carrying', 1.0 if _state['carrying'] else 0.0),

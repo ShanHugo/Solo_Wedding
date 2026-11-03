@@ -22,7 +22,7 @@
    }
    {
       name = td_code
-      data_rle = 331 
+      data_rle = 111 
    }
    {
       name = synced
@@ -30,7 +30,7 @@
    }
    {
       name = mismatch_seconds
-      data_rle = 1067.48 
+      data_rle = 34.2167 
    }
    {
       name = unity_connected

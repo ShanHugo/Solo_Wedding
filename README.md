@@ -13,6 +13,10 @@
 - MediaPipe 模型已包含在 `models/`（手部、姿勢、人像分割）
 - 字型 `fonts/NotoSerifTC-VF.ttf` 已包含
 - 路徑全部是相對路徑，clone 下來直接開 `Effect.toe` 即可
+- **TD 的 Python 需要另外裝 `mediapipe` 和 `Pillow`**，repo 裡沒有。少了它們，
+  追蹤節點、`kintsugiDraw1`、`verticalType1`（直式字幕）都會在匯入時失敗，
+  並連帶讓 `pulseValue1`、`chestAlign1`、`pressState1` 報 `'NoneType' object has no attribute 'eval'`。
+  `nvBackground1` 另外需要 NVIDIA Video Effects SDK（TensorRT）。
 
 > **非商業版不能輸出 H.264。** 錄影請錄 MJPEG `.mov`，再用 TD 內建的 ffmpeg
 > （`C:\Program Files\Derivative\TouchDesigner\bin\ffmpeg.exe`，用 `h264_qsv`，
@@ -78,19 +82,21 @@ rm -rf Effect.toe.dir scripts
 
 ## 已知問題
 
-1. **第三幕的句長太短（`lineTrack1`）。** `Act3line2start` 10 秒、`Act3line3start` 20 秒，
-   是沒調過的預設值；第一幕是 50/100、第二幕是 37.5/75/112.5。實測 Unity 的第三幕
-   兩句各約 18 秒和 23 秒，所以 TD 會跑到 Unity 前面，接著被 follow-unity 往回 seek，
-   **畫面上看得到字幕倒退再前進**（2026-10-15 實跑中發生兩次）。
-   建議改成 **50 / 100** 與第一幕一致，讓 TD 穩定慢於任何體驗者、永遠只被往前拉。
-2. **`Bgmmaster` 目前是 0.097。** 這是桌上工作時調小的，**進場館前必須調回去**。
-3. 待機時除錯面板顯示 MISMATCH。因為 `/SceneBK` 在 Unity 端寫死 1 且沒有被
-   `StartGamePlay` 擋掉，待機時 TD 收到的是 0/0/1。**純顯示問題**，
-   待機判斷只看 act 是不是 0。
-4. 五個節點（`pulseValue1`、`chestAlign1`、`kintsugiDraw1`、`pressState1`、
-   `carryFlicker1`）帶著過期的 `last_error` 字串，而 `errors()` 全專案是乾淨的。
-   `last_error` 是各節點 except 寫進去、**從來不會被清除**的，所以那些值可能來自
-   任何一個過去的時刻 —— 當成證據之前一定要先清掉重測。
+目前沒有未解決的已知問題。下面是 2026-11-03 修掉的四項，留著當紀錄：
+
+1. **第三幕的句長太短（`lineTrack1`）。** 原本 `Act3line2start` / `Act3line3start`
+   是沒調過的 10 / 20 秒，而 Unity 的第三幕兩句實測約 18 和 23 秒，TD 會跑到前面再被
+   follow-unity 往回 seek，字幕倒退再前進。**已改成 50 / 100**，與第一幕一致，
+   讓 TD 穩定慢於體驗者、永遠只被往前拉。`onSetupParameters` 裡的預設值也一起改了，
+   重跑 setup 不會變回 10 / 20。
+2. **`Bgmmaster` 已調回 0.5**（參數預設值，也是 `bgmState1` 的 fallback）。
+   原本是桌上工作時調小的 0.097。進場館後依現場音響再微調。
+3. **待機時除錯面板不再顯示 MISMATCH。** Unity 待機時 `/SceneBK` 仍送 1，所以 TD 的
+   000 和 Unity 的 001 永遠對不上。`oscSync1` 現在只看 act：雙方都是 0 就算同步，
+   面板顯示 `STANDBY (both idle)`。`synced` / `mismatch_seconds` 沒有被其他節點引用，
+   改動只影響顯示。
+4. **`last_error` 現在帶時間戳**（`[t=123.4s] ...`，`absTime.seconds`），舊的過期值已全部清掉。
+   它仍然不會自動清除，但現在看得出是什麼時候寫進去的。
 
 ## 操作面板
 

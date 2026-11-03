@@ -243,7 +243,7 @@ def onCook(scriptOp):
 			held = em['held_seconds'].eval()
 			hold_needed = max(0.1, em.par.Holdseconds.eval())
 	except Exception as e:
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 
 	if locked and not _state['prev_locked']:
 		_snapshot()

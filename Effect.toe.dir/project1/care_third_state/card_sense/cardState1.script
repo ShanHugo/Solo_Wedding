@@ -10,15 +10,15 @@
    }
    {
       name = placed
-      data_rle = 1 
+      data_rle = 0 
    }
    {
       name = card_x
-      data_rle = 0.378599 
+      data_rle = 0.5 
    }
    {
       name = card_y
-      data_rle = 0.219511 
+      data_rle = 0.5 
    }
 
 }

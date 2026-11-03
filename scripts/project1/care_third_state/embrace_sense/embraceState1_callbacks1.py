@@ -100,7 +100,7 @@ def onCook(scriptOp):
 				_state['embraced'] = True
 				_state['embraced_at'] = now
 	except Exception as e:
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 
 	auto_reset = scriptOp.par.Autoresetseconds.eval()
 	if _state['embraced'] and _state['embraced_at'] is not None and auto_reset > 0:

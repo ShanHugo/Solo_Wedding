@@ -10,7 +10,7 @@
    }
    {
       name = chest_y
-      data_rle = 0.947778 
+      data_rle = 0.55 
    }
    {
       name = chest_alignment_score

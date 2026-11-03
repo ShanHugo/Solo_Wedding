@@ -120,7 +120,7 @@ def onCook(scriptOp: scriptTOP):
 					canvas[:, :, 2] = mask_resized
 					canvas[:, :, 3] = 255
 	except Exception as e:
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 
 	scriptOp.copyNumpyArray(canvas)
 	return

@@ -91,8 +91,8 @@ def onSetupParameters(scriptOp):
 	add('Act2line2start', 'Act 2 Line 2 Start (s into act)', 37.5)
 	add('Act2line3start', 'Act 2 Line 3 Start (s into act)', 75.0)
 	add('Act2line4start', 'Act 2 Line 4 Start (s into act)', 112.5)
-	add('Act3line2start', 'Act 3 Line 2 Start (s into act)', 10.0)
-	add('Act3line3start', 'Act 3 Line 3 Start (s into act)', 20.0)
+	add('Act3line2start', 'Act 3 Line 2 Start (s into act)', 50.0)
+	add('Act3line3start', 'Act 3 Line 3 Start (s into act)', 100.0)
 
 	p = page.appendInt('Backgroundcode', label='Background Code (all lines)')
 	p[0].default = 1

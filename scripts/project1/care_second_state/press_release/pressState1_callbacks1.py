@@ -142,7 +142,7 @@ def onCook(scriptOp):
 			if in_zone and _state.get('press_active'):
 				press_depth = raw_press_depth
 	except Exception as e:
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 
 	mindip = scriptOp.par.Mindip.eval()
 	press_target = 1.0 - press_depth * (1.0 - mindip)

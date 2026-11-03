@@ -133,7 +133,11 @@ def onCook(scriptOp):
 	unity_act, unity_line, unity_bg = vals if vals is not None else (0, 0, 0)
 	unity_code = unity_act * 100 + unity_line * 10 + unity_bg if unity_connected else 0
 
-	synced = 1.0 if (unity_live and unity_code == td_code) else 0.0
+	# Standby is decided by the act alone. Unity keeps sending /SceneBK = 1
+	# while idle, so TD's 000 and Unity's 001 never matched as full codes and
+	# the panel read MISMATCH through every standby.
+	standby = unity_act == 0 and td_code // 100 == 0
+	synced = 1.0 if (unity_live and (unity_code == td_code or standby)) else 0.0
 	if synced > 0.5:
 		_state['mismatch_since'] = None
 		mismatch_seconds = 0.0
@@ -148,6 +152,8 @@ def onCook(scriptOp):
 			status = 'NO OSC DATA'
 		elif not unity_live:
 			status = 'UNITY OFFLINE (stale value)'
+		elif synced > 0.5 and standby:
+			status = 'STANDBY (both idle)'
 		elif synced > 0.5:
 			status = 'IN SYNC'
 		else:

@@ -392,7 +392,7 @@ def onCook(scriptOp):
 				_par(scriptOp, 'Keepbottomclear', True), _par(scriptOp, 'Cornerfrac', 0.2))
 			_state['flash_start'] = now
 	except Exception as e:
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 
 	flash = 0.0
 	if _state['flash_start'] is not None:

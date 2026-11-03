@@ -252,7 +252,7 @@ def onCook(scriptOp: scriptCHOP):
 				_state['carrying'] = False
 				_state['carrying_since'] = None
 	except Exception as e:
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 
 	if unity_count is not None and unity_count > _state['feeding_count']:
 		# never counts down: Unity returning to 0 for the next visitor is

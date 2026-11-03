@@ -1,21 +1,21 @@
 65538
 4
-9
-8
+352
+351
 0
 0
 1
 1
 0
-9
-9
-62341
+352
+352
+8594
 60
 chest_x
 0.5
 0
 chest_y
-0.947777
+0.550001
 0
 chest_alignment_score
 1.4013e-44
@@ -25,7 +25,7 @@ body_found
 0
 {
    rate = 60
-   start = 9
+   start = 352
    tracklength = 1
    tracks = 4
    {
@@ -34,7 +34,7 @@ body_found
    }
    {
       name = chest_y
-      data_rle = 0.947778 
+      data_rle = 0.55 
    }
    {
       name = chest_alignment_score

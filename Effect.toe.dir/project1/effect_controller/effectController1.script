@@ -6,35 +6,35 @@
    tracks = 12
    {
       name = bloomStrength
-      data_rle = inf 
+      data_rle = 0.190028 
    }
    {
       name = sceneReveal
-      data_rle = inf 
+      data_rle = 0.27754 
    }
    {
       name = sceneHeat
-      data_rle = inf 
+      data_rle = 0 
    }
    {
       name = subjectHeat
-      data_rle = inf 
+      data_rle = 0 
    }
    {
       name = flameSize
-      data_rle = 0.3 
+      data_rle = 0 
    }
    {
       name = flameGain
-      data_rle = 0.3 
+      data_rle = 0 
    }
    {
       name = flameStability
-      data_rle = 0.3 
+      data_rle = 0 
    }
    {
       name = vowBoost
-      data_rle = inf 
+      data_rle = 0 
    }
    {
       name = flameIgnite

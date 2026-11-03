@@ -175,7 +175,7 @@ def onCook(scriptOp):
 			targets.update(s3_targets(_read(PHASE_PATH, 'landed'),
 									  _read(EMBRACE_PATH, 'held_seconds') / max(0.1, hold), gold, par))
 	except Exception as e:
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 
 	tau = max(0.01, par['Smoothseconds'])
 	k = 1.0 - math.exp(-dt / tau)

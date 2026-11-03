@@ -76,7 +76,7 @@ def onCook(scriptOp):
 		else:
 			_state['prev_time'] = None
 	except Exception as e:
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 
 	for name, val in [('flicker', flicker), ('speed', speed_norm)]:
 		chan = scriptOp.appendChan(name)

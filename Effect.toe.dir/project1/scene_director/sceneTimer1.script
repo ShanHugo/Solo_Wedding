@@ -6,15 +6,15 @@
    tracks = 9
    {
       name = elapsed_seconds
-      data_rle = 1406.6 
+      data_rle = 23.7 
    }
    {
       name = time_remaining
-      data_rle = 0 
+      data_rle = 126.3 
    }
    {
       name = scene1_active
-      data_rle = 0 
+      data_rle = 1 
    }
    {
       name = scene2_active
@@ -22,15 +22,15 @@
    }
    {
       name = scene3_active
-      data_rle = 1 
+      data_rle = 0 
    }
    {
       name = active_scene_index
-      data_rle = 2 
+      data_rle = 0 
    }
    {
       name = next_scene_index
-      data_rle = 2 
+      data_rle = 1 
    }
    {
       name = transition_blend
@@ -38,7 +38,7 @@
    }
    {
       name = scene_elapsed_seconds
-      data_rle = 1106.6 
+      data_rle = 23.7 
    }
 
 }

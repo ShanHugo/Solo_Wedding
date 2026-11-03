@@ -275,7 +275,7 @@ def onCook(scriptOp: scriptCHOP):
 						_state['last_head_x'] = float((_ex - chest_x) / _sw)
 						_state['last_head_y'] = float((_ey - chest_y) / _sw)
 	except Exception as e:
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 
 	body_scale = max(1e-4, _state.get('last_shoulder_w', 0.25))
 	wrist_rel_y = (wrist_mid_y - chest_y) / body_scale

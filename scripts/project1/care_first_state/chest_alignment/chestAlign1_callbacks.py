@@ -130,7 +130,7 @@ def onCook(scriptOp: scriptCHOP):
 						_state['last_chest_x'] = chest_x
 						_state['last_chest_y'] = chest_y
 	except Exception as e:
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 
 	for name, val in [
 		('chest_x', chest_x),

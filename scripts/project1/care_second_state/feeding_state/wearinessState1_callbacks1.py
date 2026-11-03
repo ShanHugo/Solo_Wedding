@@ -174,7 +174,7 @@ def onCook(scriptOp):
 			_state['prev_triggered'] = triggered
 			_state['prev_count'] = feeding_count
 	except Exception as e:
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 
 	scriptOp.store('weary_cached', weary)
 
@@ -208,7 +208,7 @@ def onCook(scriptOp):
 		press_depth = press.fetch('press_depth_cached', 0.0) if press is not None else 0.0
 	except Exception as e:
 		press_depth = 0.0
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 	# relief is cloud DISPERSAL, so it must not accumulate before there are any
 	# clouds: the natural motion of lowering the hand after each feed reads as a
 	# press, and with the post-feed arm window that pushed relief to 1.0 before

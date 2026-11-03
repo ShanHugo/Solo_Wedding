@@ -131,7 +131,7 @@ def onCook(scriptOp):
 				_state['locked'] = True
 				_state['lock_start'] = now
 	except Exception as e:
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 
 	lock_progress = 0.0
 	if _state['locked']:

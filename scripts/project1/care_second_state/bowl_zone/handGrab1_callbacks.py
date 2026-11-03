@@ -156,7 +156,7 @@ def onCook(scriptOp: scriptCHOP):
 					_state['last_pinch'] = pinch_distance
 				_state['last_active'] = hand_active
 	except Exception as e:
-		scriptOp.store('last_error', str(e))
+		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
 
 	pinch_max = scriptOp.par.Pinchmax.eval()
 	if hand_active > 0.5:

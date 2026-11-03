@@ -2,5 +2,4 @@ CHOP:script
 tile 0 0 130 90
 flags =  current on parlanguage 0
 color 0.67 0.67 0.67 
-dict 80049512000000000000007D948C0A6C6173745F6572726F72944E732E
 end
