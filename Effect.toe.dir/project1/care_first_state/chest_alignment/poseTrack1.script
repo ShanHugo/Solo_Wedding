@@ -3,6 +3,86 @@
    rate = 60
    start = 0
    tracklength = 1
-   tracks = 0
+   tracks = 20
+   {
+      name = pose_found
+      data_rle = 1 
+   }
+   {
+      name = chest_x
+      data_rle = 0.533175 
+   }
+   {
+      name = chest_y
+      data_rle = 0.000340387 
+   }
+   {
+      name = wrist_mid_x
+      data_rle = 0.502666 
+   }
+   {
+      name = wrist_mid_y
+      data_rle = -0.203957 
+   }
+   {
+      name = body_scale
+      data_rle = 0.559812 
+   }
+   {
+      name = wrist_rel_y
+      data_rle = -0.364939 
+   }
+   {
+      name = wrist_rel_x
+      data_rle = -0.0544984 
+   }
+   {
+      name = shoulder_tilt
+      data_rle = -0.166034 
+   }
+   {
+      name = head_rel_y
+      data_rle = 0.863095 
+   }
+   {
+      name = head_rel_x
+      data_rle = -0.0441029 
+   }
+   {
+      name = chest_rel_x
+      data_rle = 0.952418 
+   }
+   {
+      name = chest_rel_y
+      data_rle = 0.000608038 
+   }
+   {
+      name = wrists_joined
+      data_rle = 0 
+   }
+   {
+      name = self_hug_score
+      data_rle = 0 
+   }
+   {
+      name = debug_lw_ratio
+      data_rle = 2.16225 
+   }
+   {
+      name = debug_rw_ratio
+      data_rle = 2.43926 
+   }
+   {
+      name = debug_lw_conf
+      data_rle = 0.00126003 
+   }
+   {
+      name = debug_rw_conf
+      data_rle = 0.00204194 
+   }
+   {
+      name = eyes_found
+      data_rle = 1 
+   }
 
 }

@@ -19,10 +19,13 @@ scriptOp - the OP which is cooking
 """
 
 from typing import Any
+import site
 import sys
 import numpy as np
 
-_USER_SITE = r'C:\Users\Student\AppData\Roaming\Python\Python311\site-packages'
+# pip --user installs land here; TD's Python leaves the user site off sys.path.
+# Resolved per machine - this was once hard-coded to one user's folder.
+_USER_SITE = site.getusersitepackages()
 if _USER_SITE not in sys.path:
 	sys.path.append(_USER_SITE)
 
@@ -36,7 +39,8 @@ from mediapipe.tasks.python import BaseOptions
 CAM_PATH = '/project1/care_first_state/camSmall1'
 SWITCH_PATH = '/project1/scene_director/switchScene1'
 ACTIVE_SCENE_INDICES = (0, 2)  # needed by Act 1 (chest/ritual) and Act 3 (self-hug ending)
-MODEL_PATH = 'C:/Users/Student/Work/TD/models/pose_landmarker_lite.task'
+# Relative to the .toe, so the project runs from any clone.
+MODEL_PATH = project.folder + '/models/pose_landmarker_lite.task'
 RESIZE_WIDTH = 480
 INFERENCE_HZ = 10.0
 
@@ -68,7 +72,9 @@ _state = {
 def _get_landmarker():
 	if _state['landmarker'] is None:
 		options = mp_vision.PoseLandmarkerOptions(
-			base_options=BaseOptions(model_asset_path=MODEL_PATH),
+			# Read in Python: MediaPipe's own file loader cannot open a non-ASCII
+			# path on Windows (this project lives under 鄭老師).
+			base_options=BaseOptions(model_asset_buffer=open(MODEL_PATH, 'rb').read()),
 			running_mode=mp_vision.RunningMode.VIDEO,
 			num_poses=1,
 			min_pose_detection_confidence=0.5,

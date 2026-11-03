@@ -1,14 +1,14 @@
 65538
 1
-155
-154
+11
+0
 0
 0
 1
 1
 0
-155
-155
+0
+11
 0
 60
 press_target
@@ -16,12 +16,12 @@ press_target
 1.00001
 {
    rate = 60
-   start = 155
-   tracklength = 1
+   start = 0
+   tracklength = 12
    tracks = 1
    {
       name = press_target
-      data_rle = 1.00001 
+      data_rle = @12 1.00001 
    }
 
 }

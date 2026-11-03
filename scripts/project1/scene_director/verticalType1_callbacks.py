@@ -24,6 +24,15 @@ uploaded once every visible character has fully faded in.
 import math
 import os
 import numpy as np
+import site
+import sys
+
+# pip --user installs land here; TD's Python leaves the user site off sys.path.
+# Resolved per machine - this was once hard-coded to one user's folder.
+_USER_SITE = site.getusersitepackages()
+if _USER_SITE not in sys.path:
+	sys.path.append(_USER_SITE)
+
 from PIL import Image, ImageDraw, ImageFont
 
 LAYOUT_PATH = '/project1/scene_director/verticalTypeLayout1'

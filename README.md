@@ -13,10 +13,21 @@
 - MediaPipe 模型已包含在 `models/`（手部、姿勢、人像分割）
 - 字型 `fonts/NotoSerifTC-VF.ttf` 已包含
 - 路徑全部是相對路徑，clone 下來直接開 `Effect.toe` 即可
-- **TD 的 Python 需要另外裝 `mediapipe` 和 `Pillow`**，repo 裡沒有。少了它們，
-  追蹤節點、`kintsugiDraw1`、`verticalType1`（直式字幕）都會在匯入時失敗，
-  並連帶讓 `pulseValue1`、`chestAlign1`、`pressState1` 報 `'NoneType' object has no attribute 'eval'`。
-  `nvBackground1` 另外需要 NVIDIA Video Effects SDK（TensorRT）。
+- **TD 的 Python 需要另外裝 `mediapipe` 和 `Pillow`**，repo 裡沒有。用 TD 自己的 Python
+  裝到使用者目錄（不會動到 TD 安裝資料夾，TD 內建的 numpy / cv2 仍然優先）：
+
+  ```bash
+  "<TD 安裝資料夾>/bin/python.exe" -m pip install --user mediapipe pillow
+  ```
+
+  用到它們的 8 個 callback 會在執行時用 `site.getusersitepackages()` 找到這個目錄，
+  換機器、換使用者都不用改程式。少了它們，追蹤節點、`crackDraw1`、`ecgDraw1`、
+  `kintsugiDraw1`、`verticalType1`（直式字幕）會在匯入時失敗，並連帶讓下游一串節點報
+  `'NoneType' object has no attribute 'eval'`。
+- `nvBackground1`（GPU 人像遮罩）需要 NVIDIA Video Effects SDK（TensorRT）。沒有的機器把
+  `effect_controller` 的 `Usegpumask` 關掉，就會改用 MediaPipe 的 `bodySegment1`。
+- MediaPipe 模型改由 Python 讀進記憶體再交給 MediaPipe（`model_asset_buffer`），
+  因為 MediaPipe 自己的檔案讀取在 Windows 上打不開含中文的路徑。
 
 > **非商業版不能輸出 H.264。** 錄影請錄 MJPEG `.mov`，再用 TD 內建的 ffmpeg
 > （`C:\Program Files\Derivative\TouchDesigner\bin\ffmpeg.exe`，用 `h264_qsv`，
@@ -82,7 +93,7 @@ rm -rf Effect.toe.dir scripts
 
 ## 已知問題
 
-目前沒有未解決的已知問題。下面是 2026-11-03 修掉的四項，留著當紀錄：
+目前沒有未解決的已知問題。下面是 2026-11-03 修掉的項目，留著當紀錄：
 
 1. **第三幕的句長太短（`lineTrack1`）。** 原本 `Act3line2start` / `Act3line3start`
    是沒調過的 10 / 20 秒，而 Unity 的第三幕兩句實測約 18 和 23 秒，TD 會跑到前面再被
@@ -97,6 +108,12 @@ rm -rf Effect.toe.dir scripts
    改動只影響顯示。
 4. **`last_error` 現在帶時間戳**（`[t=123.4s] ...`，`absTime.seconds`），舊的過期值已全部清掉。
    它仍然不會自動清除，但現在看得出是什麼時候寫進去的。
+5. **模型與套件路徑寫死在原本那台機器**（`C:/Users/Student/...`），README 說的
+   「全部是相對路徑」其實不成立。已改成 `project.folder + '/models/...'` 與
+   `site.getusersitepackages()`。（`scene_director/unityWatch1` 是手動執行的除錯工具，
+   仍指向舊的暫存 log，不影響演出。）
+6. **`pressState1` 在「沒有手但正在等待按壓」時整個 cook 失敗**
+   （`cannot access local variable 'y'`）。手不在畫面中就不再把 `y` 寫進歷史。
 
 ## 操作面板
 

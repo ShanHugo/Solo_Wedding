@@ -14,10 +14,13 @@ me - this DAT
 scriptOp - the OP which is cooking
 """
 
+import site
 import sys
 import numpy as np
 
-_USER_SITE = r'C:\Users\Student\AppData\Roaming\Python\Python311\site-packages'
+# pip --user installs land here; TD's Python leaves the user site off sys.path.
+# Resolved per machine - this was once hard-coded to one user's folder.
+_USER_SITE = site.getusersitepackages()
 if _USER_SITE not in sys.path:
 	sys.path.append(_USER_SITE)
 
@@ -29,7 +32,8 @@ from mediapipe.tasks.python import BaseOptions
 # shared GPU-downscaled camera: every detector used to pull the full 1280x720
 # frame back from the GPU and resize it on the CPU - four times per frame
 CAM_PATH = '/project1/care_first_state/camSmall1'
-MODEL_PATH = 'C:/Users/Student/Work/TD/models/selfie_segmenter.tflite'
+# Relative to the .toe, so the project runs from any clone.
+MODEL_PATH = project.folder + '/models/selfie_segmenter.tflite'
 RESIZE_WIDTH = 320
 OUT_W, OUT_H = 640, 360  # the mask is blurred, thresholded and edge-detected downstream,
                           # so a quarter-size mask is visually identical and cuts both the
@@ -50,7 +54,9 @@ _state = {
 def _get_segmenter():
 	if _state['segmenter'] is None:
 		options = mp_vision.ImageSegmenterOptions(
-			base_options=BaseOptions(model_asset_path=MODEL_PATH),
+			# Read in Python: MediaPipe's own file loader cannot open a non-ASCII
+			# path on Windows (this project lives under 鄭老師).
+			base_options=BaseOptions(model_asset_buffer=open(MODEL_PATH, 'rb').read()),
 			running_mode=mp_vision.RunningMode.VIDEO,
 			output_category_mask=True,
 		)

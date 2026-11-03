@@ -26,6 +26,15 @@ Timeline:
 import math
 import random
 import numpy as np
+import site
+import sys
+
+# pip --user installs land here; TD's Python leaves the user site off sys.path.
+# Resolved per machine - this was once hard-coded to one user's folder.
+_USER_SITE = site.getusersitepackages()
+if _USER_SITE not in sys.path:
+	sys.path.append(_USER_SITE)
+
 from PIL import Image, ImageDraw
 
 CRACK_DAT_PATH = '/project1/care_second_state/feeding_visual/crackDraw1_callbacks'

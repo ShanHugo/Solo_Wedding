@@ -120,7 +120,10 @@ def onCook(scriptOp):
 			# started it stays active while the hand remains in the zone, so
 			# holding it down still keeps clearing the clouds.
 			hist = _state.setdefault('y_hist', [])
-			hist.append((now, y))
+			# y only exists while a hand is in frame; with none, y_hist was
+			# cleared above, so drop below reads 0 without touching y.
+			if hp is not None and hp['hands_present'].eval() > 0.5:
+				hist.append((now, y))
 			win = max(0.05, scriptOp.par.Presswindowseconds.eval())
 			while hist and (now - hist[0][0]) > win:
 				hist.pop(0)
