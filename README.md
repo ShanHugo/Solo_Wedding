@@ -12,11 +12,38 @@
 - **TouchDesigner 2025.32460**（非商業版）
 - MediaPipe 模型已包含在 `models/`（手部、姿勢、人像分割）
 - 字型 `fonts/NotoSerifTC-VF.ttf` 已包含
-- 路徑全部是相對路徑，clone 下來直接開 `Effect.toe` 即可
+- **NVIDIA Video Effects SDK**（必裝，見下）與一張 RTX 顯示卡
+- 路徑全部是相對路徑，裝好上面的 SDK 之後開 `Effect.toe` 即可
 
 > **非商業版不能輸出 H.264。** 錄影請錄 MJPEG `.mov`，再用 TD 內建的 ffmpeg
 > （`C:\Program Files\Derivative\TouchDesigner\bin\ffmpeg.exe`，用 `h264_qsv`，
 > 沒有 libx264）轉成 MP4。
+
+### NVIDIA Video Effects SDK（這個專案跑不起來的第一原因）
+
+第一幕的人像遮罩走的是 GPU，不是 MediaPipe。`care_first_state/body_sense/` 裡的
+`nvBackground1` 是 **Nvidia Background TOP**，它需要另外去 NVIDIA 官網安裝
+**Video Effects SDK**（Maxine 系列，起點：<https://developer.nvidia.com/maxine>），
+而且要有 RTX 卡（本專案是在 RTX 5060 上設定的）。
+
+**沒裝的話 `nvBackground1` 會直接報 `TensorRT not found`**，遮罩整條鏈就斷了，
+下游五個消費端（剪影、裂痕遮罩、熱度遮罩等）全部跟著壞。
+
+`effect_controller` 的 **`Usegpumask` 預設是開啟的**，所以這個依賴是硬的，不是選配。
+
+**沒有 RTX 卡或不想裝 SDK 時的退路：把 `Usegpumask` 關掉**，遮罩會自動切回
+MediaPipe（`bodySegment1` 只在這個開關為真時提早 return，關掉就恢復推論），
+專案仍然可以跑。代價是當初換掉它的那些原因會回來：
+
+| | NVIDIA Background | MediaPipe |
+|---|---|---|
+| 更新率 | 每幀 | 約 10 Hz |
+| 耗時 | 0.41 ms CPU / 1.34 ms GPU | 單次推論最久到 460 ms |
+| 準確度 | — | 會把牆上的冷氣機判定成人 |
+
+> 當時同一天也裝了 **NVIDIA AR SDK 0.8.7.0**（`bodytrackCHOP` 需要），但那個節點
+> 測完就沒有採用，**最終專案裡沒有它**，所以 AR SDK 不需要安裝。
+
 
 ## 與 Unity 端的 OSC 介面
 
