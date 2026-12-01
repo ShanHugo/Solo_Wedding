@@ -1,5 +1,5 @@
 CHOP:null
-tile 600 0 130 90
+tile 350 -150 130 90
 flags =  parlanguage 0
 inputs
 {

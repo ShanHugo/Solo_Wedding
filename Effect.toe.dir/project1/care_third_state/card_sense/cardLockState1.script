@@ -6,11 +6,11 @@
    tracks = 5
    {
       name = locked
-      data_rle = 0 
+      data_rle = 1 
    }
    {
       name = lock_progress
-      data_rle = 0 
+      data_rle = 1 
    }
    {
       name = ripple_progress

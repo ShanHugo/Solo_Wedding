@@ -1,5 +1,5 @@
 COMP:base
-tile -800 400 160 130
+tile 205 -190 160 130
 flags =  parlanguage 0
 color 0.67 0.67 0.67 
 end

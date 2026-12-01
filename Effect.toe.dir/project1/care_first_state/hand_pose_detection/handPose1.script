@@ -6,7 +6,7 @@
    tracks = 5
    {
       name = hands_present
-      data_rle = 1 
+      data_rle = 0 
    }
    {
       name = hands_joined
@@ -18,11 +18,11 @@
    }
    {
       name = pose_x
-      data_rle = 0.214071 
+      data_rle = 0.5 
    }
    {
       name = pose_y
-      data_rle = 0.249903 
+      data_rle = 0.5 
    }
 
 }

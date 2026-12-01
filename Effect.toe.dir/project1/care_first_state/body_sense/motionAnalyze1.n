@@ -1,5 +1,5 @@
 TOP:analyze
-tile 375 150 130 90
+tile 525 -595 130 90
 flags =  parlanguage 0
 inputs
 {

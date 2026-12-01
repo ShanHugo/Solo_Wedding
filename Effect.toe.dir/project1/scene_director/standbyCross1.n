@@ -1,5 +1,5 @@
 TOP:cross
-tile -100 150 130 90
+tile 1050 0 130 90
 flags =  parlanguage 0
 inputs
 {

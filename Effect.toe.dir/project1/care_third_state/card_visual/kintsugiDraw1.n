@@ -1,5 +1,5 @@
 TOP:script
-tile 0 -330 130 90
+tile 0 -775 130 90
 flags =  parlanguage 0
 color 0.67 0.67 0.67 
 end

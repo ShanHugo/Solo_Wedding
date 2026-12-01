@@ -1,5 +1,5 @@
 TOP:circle
-tile 200 300 130 90
+tile 350 -1400 130 90
 flags =  parlanguage 0
 color 0.67 0.67 0.67 
 end

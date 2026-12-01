@@ -1,7 +1,7 @@
 DAT:text
-tile 0 -220 130 90
+tile 700 -275 130 90
 flags =  viewer 1 parlanguage 0
 color 0.67 0.67 0.67 
 dock bodySegment1
-view -1 8 0 1 1 1 0 -21.5537 0 0 1 1 0
+view -1 8 0 1 1 1 0 -21.5901 0 0 1 1 0
 end

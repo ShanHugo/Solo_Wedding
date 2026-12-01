@@ -1,5 +1,5 @@
 CHOP:select
-tile 0 0 130 90
+tile 175 -1720 130 90
 flags =  parlanguage 0
 color 0.67 0.67 0.67 
 end

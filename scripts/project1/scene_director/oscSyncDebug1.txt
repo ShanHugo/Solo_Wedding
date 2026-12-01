@@ -1,4 +1,4 @@
 OSC SYNC CHECK  -  UNITY OFFLINE (stale value)
-TD    act/line/bg = 1 / 2 / 1   (code 121)
+TD    act/line/bg = 3 / 3 / 1   (code 331)
 Unity act/line/bg = 0 / 0 / 1   (code 001)
-mismatch for 64.4s
+mismatch for 475.1s

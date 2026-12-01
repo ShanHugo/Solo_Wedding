@@ -1,5 +1,5 @@
 CHOP:audiofilein
-tile -400 200 130 90
-flags =  current on parlanguage 0
+tile 0 -150 130 90
+flags =  parlanguage 0
 color 0.67 0.67 0.67 
 end

@@ -1,5 +1,5 @@
 TOP:diff
-tile -200 -125 130 90
+tile 350 -595 130 90
 flags =  parlanguage 0
 inputs
 {

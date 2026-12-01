@@ -1,6 +1,6 @@
 TOP:null
-tile 0 0 130 90
-flags =  current on parlanguage 0
+tile 175 -150 130 90
+flags =  parlanguage 0
 inputs
 {
 0 	selectFinal1

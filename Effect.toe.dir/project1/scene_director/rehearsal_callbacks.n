@@ -1,5 +1,5 @@
 DAT:parexec
-tile 600 -200 130 90
+tile 1225 -1025 130 90
 flags =  parlanguage 0
 color 0.67 0.67 0.67 
 end

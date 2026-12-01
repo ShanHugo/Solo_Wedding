@@ -1,5 +1,5 @@
 DAT:text
-tile 450 -310 130 90
+tile 1400 -1025 130 90
 flags =  parlanguage 0
 color 0.67 0.67 0.67 
 end

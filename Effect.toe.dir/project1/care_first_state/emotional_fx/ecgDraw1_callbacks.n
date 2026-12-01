@@ -1,6 +1,6 @@
 DAT:text
-tile 0 -120 130 90
-flags =  picked on current on viewer 1 parlanguage 0
+tile 175 -780 130 90
+flags =  viewer 1 parlanguage 0
 color 0.67 0.67 0.67 
 dock ecgDraw1
 view -1 8 0 1 1 1 0 -31.4158 0 0 1 1 0

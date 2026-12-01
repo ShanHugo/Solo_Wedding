@@ -1,5 +1,5 @@
 TOP:switch
-tile -150 -25 130 90
+tile 175 -60 130 90
 flags =  parlanguage 0
 inputs
 {

@@ -1,5 +1,5 @@
 DAT:table
-tile 0 -120 130 90
+tile 525 -730 130 90
 flags =  viewer 1 showDocked off parlanguage 0
 color 0.67 0.67 0.67 
 dock heatRamp1

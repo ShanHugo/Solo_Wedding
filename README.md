@@ -149,7 +149,6 @@ rm -rf Effect.toe.dir scripts
 - Claude Desktop / Claude Code：安裝 release 裡的 `derivative_tdmcp.plugin`（連線與 skills 都在裡面），
   不要再另外 `claude mcp add`，否則工具會重複出現。
 - 它的 `execute_code` 可以在 TD 裡執行任意 Python，連線權限等同一個 shell。
-- `/project1/mcp_webserver_base` 是舊的社群版 MCP（8beeeaaat/touchdesigner-mcp），確認 TDMCP 可用後即可刪除。
 - `tools/export_scripts.py` 解析不了 TDMCP 內兩個較大的 DAT（`mcp_server_ext`、`menu_values`），
   會列為 UNRESOLVED；那是 TDMCP 本身的程式，不影響本專案。
 

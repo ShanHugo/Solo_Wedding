@@ -1,5 +1,5 @@
 TOP:transform
-tile 0 0 130 90
+tile 175 -150 130 90
 flags =  parlanguage 0
 inputs
 {

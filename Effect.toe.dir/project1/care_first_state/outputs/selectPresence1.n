@@ -1,5 +1,5 @@
 CHOP:select
-tile 600 0 130 90
-flags =  current on viewer 1 parlanguage 0
+tile 0 -1320 130 90
+flags =  viewer 1 parlanguage 0
 color 0.67 0.67 0.67 
 end

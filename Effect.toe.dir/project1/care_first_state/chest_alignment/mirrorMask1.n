@@ -1,5 +1,5 @@
 TOP:mirror
-tile 0 0 130 90
+tile 175 -270 130 90
 flags =  bypass on parlanguage 0
 inputs
 {

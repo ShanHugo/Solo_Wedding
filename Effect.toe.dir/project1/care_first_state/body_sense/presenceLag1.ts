@@ -1,44 +1,44 @@
 65538
 4
-513
-512
+320
+319
 0
 0
 1
 1
 0
-513
-513
-43
+320
+320
+5
 60
 r
-1
-0
+0.074472
+7.98702e-06
 g
-1
-0
+0.074472
+7.98702e-06
 b
-1
-0
+0.074472
+7.98702e-06
 a
 1
 0
 {
    rate = 60
-   start = 513
+   start = 320
    tracklength = 1
    tracks = 4
    {
       name = r
-      data_rle = 1 
+      data_rle = 0.0745098 
    }
    {
       name = g
-      data_rle = 1 
+      data_rle = 0.0745098 
    }
    {
       name = b
-      data_rle = 1 
+      data_rle = 0.0745098 
    }
    {
       name = a

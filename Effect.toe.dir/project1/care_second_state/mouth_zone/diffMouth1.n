@@ -1,5 +1,5 @@
 CHOP:math
-tile 0 0 130 90
+tile 175 -255 130 90
 flags =  parlanguage 0
 inputs
 {

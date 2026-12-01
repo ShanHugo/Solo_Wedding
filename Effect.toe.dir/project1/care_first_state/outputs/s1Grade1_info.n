@@ -1,5 +1,5 @@
 DAT:info
-tile 160 -120 130 90
+tile 1750 -875 130 90
 flags =  viewer 1 parlanguage 0
 color 0.67 0.67 0.67 
 dock s1Grade1

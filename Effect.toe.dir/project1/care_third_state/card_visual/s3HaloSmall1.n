@@ -1,5 +1,5 @@
 TOP:blur
-tile 780 -850 130 90
+tile 350 -525 130 90
 flags =  parlanguage 0
 inputs
 {

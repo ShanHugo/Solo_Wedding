@@ -1,41 +1,41 @@
 65538
 3
-534
-523
+533
+532
 0
 0
 1
 1
 0
-523
-534
-16208
+533
+533
+757
 60
 hands_present
-0
+5.60519e-45
 0
 pose_x
-0.5
+0.493964
 0
 pose_y
-0.5
+-0.0201247
 0
 {
    rate = 60
-   start = 523
-   tracklength = 12
+   start = 533
+   tracklength = 1
    tracks = 3
    {
       name = hands_present
-      data_rle = @12 0 
+      data_rle = 0 
    }
    {
       name = pose_x
-      data_rle = @12 0.5 
+      data_rle = 0.493964 
    }
    {
       name = pose_y
-      data_rle = @12 0.5 
+      data_rle = -0.0201247 
    }
 
 }

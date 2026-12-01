@@ -1,5 +1,5 @@
 TOP:rectangle
-tile 400 -1000 130 90
+tile 175 -340 130 90
 flags =  parlanguage 0
 color 0.67 0.67 0.67 
 end
