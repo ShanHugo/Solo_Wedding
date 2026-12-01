@@ -10,15 +10,15 @@
    }
    {
       name = gain2
-      data_rle = 0 
+      data_rle = 0.062125 
    }
    {
       name = gain3
-      data_rle = 0.099575 
+      data_rle = 0 
    }
    {
       name = act
-      data_rle = 3 
+      data_rle = 2 
    }
    {
       name = fade

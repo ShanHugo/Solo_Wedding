@@ -25,11 +25,11 @@ _state = {'start_time': None}
 def onSetupParameters(scriptOp: scriptCHOP):
 	page = scriptOp.appendCustomPage('SceneTimer')
 	p = page.appendFloat('Scene1duration', label='Scene 1 Duration (s)')
-	p[0].default = 150.0
-	p[0].val = 150.0
+	p[0].default = 80.0
+	p[0].val = 80.0
 	p = page.appendFloat('Scene2duration', label='Scene 2 Duration (s)')
-	p[0].default = 150.0
-	p[0].val = 150.0
+	p[0].default = 100.0
+	p[0].val = 100.0
 	p = page.appendFloat('Fadeduration', label='Crossfade Duration Before Scene Change (s)')
 	p[0].default = 2.5
 	p[0].val = 2.5

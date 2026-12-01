@@ -14,23 +14,23 @@
    }
    {
       name = sceneHeat
-      data_rle = 0 
+      data_rle = 0.149973 
    }
    {
       name = subjectHeat
-      data_rle = 0 
+      data_rle = 0.299945 
    }
    {
       name = flameSize
-      data_rle = 0.3 
+      data_rle = 4.71188e-05 
    }
    {
       name = flameGain
-      data_rle = 0.3 
+      data_rle = 4.71188e-05 
    }
    {
       name = flameStability
-      data_rle = 0.3 
+      data_rle = 6.03301e-05 
    }
    {
       name = vowBoost
@@ -38,7 +38,7 @@
    }
    {
       name = flameIgnite
-      data_rle = 4.87231e-42 
+      data_rle = 0 
    }
    {
       name = textScale

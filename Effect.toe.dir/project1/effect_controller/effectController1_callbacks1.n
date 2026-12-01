@@ -3,5 +3,5 @@ tile 0 -400 130 90
 flags =  viewer 1 parlanguage 0
 color 0.67 0.67 0.67 
 dock effectController1
-view -1 8 0 1 1 1 0 -7.74646 0 0 1 1 0
+view -1 8 0 1 1 1 0 -7.76751 0 0 1 1 0
 end

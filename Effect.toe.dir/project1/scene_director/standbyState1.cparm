@@ -1,8 +1,11 @@
 ?
-pages 1 Standby
+pages 2 Standby Autoend
 772804865 Fadeseconds "Fade To / From Standby (s)" 1 1 0 0 1 1 10 2 1.5 "" "" Standby 0
 772804865 Brightness "Standby Brightness" 1 1 0 0 1 1 1 2 0.35 "" "" Standby 1
 772804865 Breathedepth "Breathe Depth" 1 1 0 0 1 1 1 2 0.45 "" "" Standby 2
 772804865 Breatheseconds "Breathe Period (s)" 1 1 0 1 1 1 20 2 7 "" "" Standby 3
 772804865 Bgmlevel "BGM Level While Standing By" 1 1 0 0 1 1 1 2 0.35 "" "" Standby 4
+772804867 Autoend "Return To Standby When The Piece Ends" 1 1 0 0 1 1 1 2 1 "" "" Autoend 5
+772804865 Endafterembraceseconds "End This Long After The Embrace (s)" 1 1 0 0 1 1 60 2 15 "" "" Autoend 6
+772804865 Act3maxseconds "End Act 3 Anyway After (s)" 1 1 0 30 1 1 300 2 120 "" "" Autoend 7
 ?

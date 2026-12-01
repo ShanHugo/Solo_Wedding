@@ -14,8 +14,8 @@ The three tracks are NOT level-matched as supplied (mean volume: scene 1
 brings it down to the quietest of the three. Set the overall level with
 Bgmmaster; the trims only keep the three relative to each other.
 
-All three files are shorter than their acts (138 / 126 / 102 s against
-150 / 150 / open-ended), so every Audio File In repeats. Each track is also
+Acts 1 and 2 (80 / 100 s) end before their tracks (138 / 126 s); Act 3 can
+run up to 120 s against a 102 s track, so every Audio File In is set to repeat. Each track is also
 re-cued to its start when its act begins, so every visitor hears the piece
 from the top rather than wherever the previous one left it.
 

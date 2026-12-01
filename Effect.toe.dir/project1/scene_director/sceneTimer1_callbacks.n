@@ -3,5 +3,5 @@ tile 525 -1025 130 90
 flags =  viewer 1 parlanguage 0
 color 0.67 0.67 0.67 
 dock sceneTimer1
-view -1 8 0 1 1 1 0 -17.011 0 0 1 1 0
+view -1 8 0 1 1 1 0 0 0 0 1 1 0
 end

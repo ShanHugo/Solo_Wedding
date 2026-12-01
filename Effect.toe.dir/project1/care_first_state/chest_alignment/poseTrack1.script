@@ -6,55 +6,55 @@
    tracks = 20
    {
       name = pose_found
-      data_rle = 1 
+      data_rle = 0 
    }
    {
       name = chest_x
-      data_rle = 0.439591 
+      data_rle = 0.5 
    }
    {
       name = chest_y
-      data_rle = -0.0979994 
+      data_rle = 0.6 
    }
    {
       name = wrist_mid_x
-      data_rle = 0.431604 
+      data_rle = 0.5 
    }
    {
       name = wrist_mid_y
-      data_rle = -0.19906 
+      data_rle = 0.5 
    }
    {
       name = body_scale
-      data_rle = 0.306263 
+      data_rle = 0.25 
    }
    {
       name = wrist_rel_y
-      data_rle = -0.329979 
+      data_rle = -0.4 
    }
    {
       name = wrist_rel_x
-      data_rle = -0.0260777 
+      data_rle = 0 
    }
    {
       name = shoulder_tilt
-      data_rle = -0.30959 
+      data_rle = 0 
    }
    {
       name = head_rel_y
-      data_rle = 0.972857 
+      data_rle = 0 
    }
    {
       name = head_rel_x
-      data_rle = -0.102238 
+      data_rle = 0 
    }
    {
       name = chest_rel_x
-      data_rle = 1.43534 
+      data_rle = 2 
    }
    {
       name = chest_rel_y
-      data_rle = -0.319985 
+      data_rle = 2.4 
    }
    {
       name = wrists_joined
@@ -66,23 +66,23 @@
    }
    {
       name = debug_lw_ratio
-      data_rle = 0.854123 
+      data_rle = -1 
    }
    {
       name = debug_rw_ratio
-      data_rle = 1.06681 
+      data_rle = -1 
    }
    {
       name = debug_lw_conf
-      data_rle = 0.0388865 
+      data_rle = -1 
    }
    {
       name = debug_rw_conf
-      data_rle = 0.227051 
+      data_rle = -1 
    }
    {
       name = eyes_found
-      data_rle = 1 
+      data_rle = 0 
    }
 
 }

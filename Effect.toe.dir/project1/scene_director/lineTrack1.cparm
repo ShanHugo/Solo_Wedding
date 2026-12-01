@@ -1,11 +1,11 @@
 ?
 pages 1 LineSchedule
-772804865 Act1line2start "Act 1 Line 2 Start (s into act)" 1 1 0 0 1 1 150 2 50 "" "" LineSchedule 0
-772804865 Act1line3start "Act 1 Line 3 Start (s into act)" 1 1 0 0 1 1 150 2 100 "" "" LineSchedule 1
-772804865 Act2line2start "Act 2 Line 2 Start (s into act)" 1 1 0 0 1 1 150 2 37.5 "" "" LineSchedule 2
-772804865 Act2line3start "Act 2 Line 3 Start (s into act)" 1 1 0 0 1 1 150 2 75 "" "" LineSchedule 3
-772804865 Act2line4start "Act 2 Line 4 Start (s into act)" 1 1 0 0 1 1 150 2 112.5 "" "" LineSchedule 4
-772804865 Act3line2start "Act 3 Line 2 Start (s into act)" 1 1 0 0 1 1 150 2 50 "" "" LineSchedule 5
-772804865 Act3line3start "Act 3 Line 3 Start (s into act)" 1 1 0 0 1 1 150 2 100 "" "" LineSchedule 6
+772804865 Act1line2start "Act 1 Line 2 Start (s into act)" 1 1 0 0 1 1 150 2 27 "" "" LineSchedule 0
+772804865 Act1line3start "Act 1 Line 3 Start (s into act)" 1 1 0 0 1 1 150 2 54 "" "" LineSchedule 1
+772804865 Act2line2start "Act 2 Line 2 Start (s into act)" 1 1 0 0 1 1 150 2 25 "" "" LineSchedule 2
+772804865 Act2line3start "Act 2 Line 3 Start (s into act)" 1 1 0 0 1 1 150 2 50 "" "" LineSchedule 3
+772804865 Act2line4start "Act 2 Line 4 Start (s into act)" 1 1 0 0 1 1 150 2 75 "" "" LineSchedule 4
+772804865 Act3line2start "Act 3 Line 2 Start (s into act)" 1 1 0 0 1 1 150 2 30 "" "" LineSchedule 5
+772804865 Act3line3start "Act 3 Line 3 Start (s into act)" 1 1 0 0 1 1 150 2 60 "" "" LineSchedule 6
 772804866 Backgroundcode "Background Code (all lines)" 1 1 0 1 1 1 9 2 1 "" "" LineSchedule 7
 ?
