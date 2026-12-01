@@ -378,6 +378,10 @@ def _update_activity(scriptOp, now, dt):
 			# rises fast on real movement, settles gradually when still
 			alpha = 1.0 - math.exp(-dt * smoothing)
 			_state['activity'] = _state['activity'] + (target - _state['activity']) * alpha
+			# an exponential ease never reaches 0: snap it there before it decays into a
+			# denormal (see effectController1's _settle)
+			if _state['activity'] < 1e-6:
+				_state['activity'] = 0.0
 		else:
 			_state['prev_chest'] = None
 			_state['prev_wrist'] = None

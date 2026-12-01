@@ -6,7 +6,7 @@
    tracks = 7
    {
       name = weary
-      data_rle = 1 
+      data_rle = 0 
    }
    {
       name = weary_effective
@@ -30,7 +30,7 @@
    }
    {
       name = table_transform
-      data_rle = 1 
+      data_rle = 0 
    }
 
 }

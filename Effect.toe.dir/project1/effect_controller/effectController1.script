@@ -22,15 +22,15 @@
    }
    {
       name = flameSize
-      data_rle = 0.289298 
+      data_rle = 0.3 
    }
    {
       name = flameGain
-      data_rle = 0.289298 
+      data_rle = 0.3 
    }
    {
       name = flameStability
-      data_rle = 0.296433 
+      data_rle = 0.3 
    }
    {
       name = vowBoost
@@ -38,7 +38,7 @@
    }
    {
       name = flameIgnite
-      data_rle = 4.73316e-05 
+      data_rle = 4.87231e-42 
    }
    {
       name = textScale

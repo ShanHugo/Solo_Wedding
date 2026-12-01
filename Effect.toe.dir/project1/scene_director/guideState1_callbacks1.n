@@ -1,0 +1,7 @@
+DAT:text
+tile 0 -120 130 90
+flags =  viewer 1 parlanguage 0
+color 0.67 0.67 0.67 
+dock guideState1
+view -1 8 0 1 1 1 0 -7.9822 0 0 1 1 0
+end

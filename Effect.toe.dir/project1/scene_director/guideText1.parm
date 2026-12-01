@@ -1,0 +1,16 @@
+?
+text 0 ""
+fontfile 17 "" "project.folder + '/fonts/NotoSerifTC-VF.ttf'"
+fontsizex 0 26
+fontsizey 0 26
+positionx 0 0
+positiony 0 46
+aligny 0 bottom
+fontcolorr 0 0.96
+fontcolorg 0 0.92
+fontcolorb 0 0.84
+outputresolution 0 custom
+resolutionw 0 1280
+resolutionh 0 720
+resmult 0 off
+?

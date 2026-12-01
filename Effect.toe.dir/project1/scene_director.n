@@ -1,5 +1,5 @@
 COMP:base
-v 376.212 409.85 0.369991
+v 235.427 477.372 0.369976
 tile 0 0 160 130
 flags =  picked on current on parlanguage 0
 color 0.67047 0.669604 0.667801 

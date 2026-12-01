@@ -1,5 +1,5 @@
 COMP:window
-tile 1400 -250 160 130
+tile 2125 -250 160 130
 flags =  parlanguage 0
 color 0.67 0.67 0.67 
 end

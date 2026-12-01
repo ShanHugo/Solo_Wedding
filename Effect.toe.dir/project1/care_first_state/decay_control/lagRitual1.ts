@@ -1,27 +1,27 @@
 65538
 1
-15
-14
+185
+183
 0
 0
 1
 1
 0
-15
-15
-178
+184
+185
+0
 60
 ritual_score_raw
-1.62975e-05
--1.57113e-07
+0.045847
+-0.000441976
 {
    rate = 60
-   start = 15
-   tracklength = 1
+   start = 184
+   tracklength = 2
    tracks = 1
    {
       name = ritual_score_raw
-      data_rle = 0 
+      data_rle = 0.0462889 0.045847 
    }
 
 }

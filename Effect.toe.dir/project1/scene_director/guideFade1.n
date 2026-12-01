@@ -1,0 +1,9 @@
+TOP:level
+tile 1425 435 130 90
+flags =  parlanguage 0
+inputs
+{
+0 	guideCombine1
+}
+color 0.67 0.67 0.67 
+end

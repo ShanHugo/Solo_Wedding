@@ -129,6 +129,14 @@ def onSetupParameters(scriptOp):
 	return
 
 
+def _settle(v):
+	# An exponential approach never reaches its target: with nobody vowing, 'vow'
+	# decayed for ~12 minutes into a denormal (1.5e-323) that no longer moved, and
+	# that value reached the CHOP channel as inf - s1Grade1 then washed Act 1 out
+	# to flat white. Anything this small is zero.
+	return 0.0 if abs(v) < 1e-6 else v
+
+
 def onCook(scriptOp):
 	scriptOp.clear()
 	scriptOp.numSamples = 1
@@ -181,11 +189,11 @@ def onCook(scriptOp):
 	k = 1.0 - math.exp(-dt / tau)
 	manual = par['Manualparams']
 	for n in SMOOTHED:
-		_state['values'][n] += (targets[n] - _state['values'][n]) * k
+		_state['values'][n] = _settle(_state['values'][n] + (targets[n] - _state['values'][n]) * k)
 		val = par[MANUAL_PAR[n]] if manual else _state['values'][n]
 		scriptOp.appendChan(n)[0] = val
 	tau_vow = 0.25 if vow_target > _state['vow'] else 1.0
-	_state['vow'] += (vow_target - _state['vow']) * (1.0 - math.exp(-dt / tau_vow))
+	_state['vow'] = _settle(_state['vow'] + (vow_target - _state['vow']) * (1.0 - math.exp(-dt / tau_vow)))
 	scriptOp.appendChan('vowBoost')[0] = _state['vow']
 	scriptOp.appendChan('flameIgnite')[0] = ignite
 	for n, pn in (('textScale', 'Textscale'), ('textOffsetx', 'Textoffsetx'), ('textOffsety', 'Textoffsety')):

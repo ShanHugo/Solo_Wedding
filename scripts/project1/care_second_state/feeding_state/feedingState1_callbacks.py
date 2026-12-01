@@ -129,7 +129,9 @@ def onCook(scriptOp: scriptCHOP):
 		if _act == 2 and _line >= int(scriptOp.par.Burstonline.eval()):
 			if _state['line_burst_at'] is None:
 				_state['line_burst_at'] = absTime.seconds
-			if (absTime.seconds - _state['line_burst_at']) >= scriptOp.par.Burstlinedelay.eval():
+			# at least a quarter second: a rehearsal jump into Act 2 reads the previous
+			# act's clock for one frame (Act 2 line 4) and used to latch the outburst
+			if (absTime.seconds - _state['line_burst_at']) >= max(0.25, scriptOp.par.Burstlinedelay.eval()):
 				_state['line_burst'] = True      # one-way inside the act, like the other beats
 		else:
 			_state['line_burst_at'] = None

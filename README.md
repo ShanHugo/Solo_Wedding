@@ -88,6 +88,27 @@ MediaPipe（`bodySegment1` 只在這個開關為真時提早 return，關掉就�
 畫面由 `card_visual/cardDeck1`（GLSL）繪製。若體驗者一直沒抽，第二句開始 3 秒後牌槽仍會依台詞鎖定
 （`cardLockState1` 的 `Lockmode`），燭火維持預設的暖色。排練時可用 `Manualcard` 直接指定。
 
+### 引導提示
+
+體驗者看的是 TD 的畫面，所以每個需要他做動作的步驟都有一行提示，在畫面底部置中淡入。
+**只有卡住才會出現**：在該步驟停留超過 `Idleseconds`（預設 6 秒）還沒做到才淡入，一做到就淡出，
+知道怎麼做的人不會看到。
+
+| 幕 | 提示 | 什麼時候算做到 |
+|---|---|---|
+| 一 | 雙手在胸前合十 | `handPose1` 的 `hands_joined_strict` |
+| 二 | 伸手捏起碗裡的光 | `feedingState1` 開始 `carrying` |
+| 二 | 把光送到嘴邊 | 餵食次數增加 |
+| 二 | 雙手慢慢往下壓 | 烏雲散去（爆發維持 `Burstholdseconds` 後才開始計時） |
+| 三 | 伸手捏起一張牌 | 抽到牌 |
+| 三 | 把牌放進桌上的牌槽 | 牌鎖定 |
+| 三 | 雙手抱住自己 | `embraceState1` 的 `embraced` |
+
+邏輯在 `scene_director/guideState1`（**Guide** 參數頁可關閉提示、調整等待秒數與淡入淡出），
+文字是 `guideText1`，下面墊一層模糊的黑字 `guideShadowText1` 讓它在第二幕的亮色背景上也看得清楚，
+接在 `addSubtitle1` 和 `standbyCross1` 之間。第二幕的按壓手勢（`wearinessState1` 的 `Reliefmode`）
+已改成 `both`：往下壓可以驅散烏雲，最後一句台詞仍會保底散開。
+
 ## 目錄
 
 | | |
@@ -139,6 +160,12 @@ rm -rf Effect.toe.dir scripts
    `site.getusersitepackages()`。
 6. **`pressState1` 在「沒有手但正在等待按壓」時整個 cook 失敗**
    （`cannot access local variable 'y'`）。手不在畫面中就不再把 `y` 寫進歷史。
+7. **TD 開著約 12 分鐘沒人合十，第一幕整片變白**（2026-12-01 修正）。`effectController1` 的
+   `vow` 以指數衰減趨近 0，最後卡在 1.5e-323 這種次正規數，寫進 CHOP 時變成 inf，
+   `s1Grade1` 就把畫面洗成白色。現在小於 1e-6 直接歸零（`_settle`），`pulseValue1` 的
+   `activity` 也一併處理。
+8. **排練跳到第二幕時立刻爆發變紅**。跳幕的那一個 frame 仍用舊時鐘算句子（第二幕第 4 句），
+   `feedingState1` 把它當成「我真的受不了了！」鎖住。現在台詞觸發至少要維持 0.25 秒。
 
 ## AI 協作（TDMCP）
 
