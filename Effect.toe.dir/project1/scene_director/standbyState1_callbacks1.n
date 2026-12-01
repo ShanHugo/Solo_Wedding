@@ -3,5 +3,5 @@ tile 700 -1150 130 90
 flags =  viewer 1 parlanguage 0
 color 0.67 0.67 0.67 
 dock standbyState1
-view -1 8 0 1 1 1 0 -7.98221 0 0 1 1 0
+view -1 8 0 1 1 1 0 -7.96503 0 0 1 1 0
 end

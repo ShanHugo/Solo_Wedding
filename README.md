@@ -157,3 +157,6 @@ rm -rf Effect.toe.dir scripts
 `scene_director` 的 **ManualControl** 分頁可以不接 Unity 單獨排練：
 手動選幕/選句、加餵食、強制裂開與釋放、鎖卡與選卡、觸發擁抱、BGM 靜音與總音量，
 以及 `Resetall`。手動選幕和 `Resetall` 都會把該幕的時間規歸零。
+
+**Show** 分頁有「開啟預覽視窗」「關閉預覽視窗」兩個按鈕，直接開關 `preview_window_large`
+（`masterOut1` 的 1280×720 獨立視窗，標題 Ceremony Output），不用進到 `scene_director` 裡面。

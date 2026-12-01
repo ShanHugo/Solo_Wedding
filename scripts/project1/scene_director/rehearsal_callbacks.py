@@ -16,6 +16,7 @@ SPLIT = '/project1/care_first_state/ceremony_light/rippleTrigger1_callbacks'
 CARD = '/project1/care_third_state/card_sense/cardLockState1_callbacks'
 EMBRACE = '/project1/care_third_state/embrace_sense/embraceState1_callbacks1'
 BRANCH = '/project1/care_third_state/card_sense/cardBranch1'
+PREVIEW = '/project1/scene_director/preview_window_large'
 
 LINES_PER_ACT = {1: 3, 2: 4, 3: 3}
 SD = '/project1/scene_director'
@@ -136,6 +137,18 @@ def _reset_all():
 				_seek_scene_start('scene%d' % act)
 
 
+def _preview(open_it):
+	# Show page buttons: the large preview window (masterOut1) opens and
+	# closes from here, so nobody has to dive into scene_director for it.
+	w = op(PREVIEW)
+	if w is None:
+		return
+	if open_it:
+		w.par.winopen.pulse()
+	else:
+		w.par.winclose.pulse()
+
+
 def _step_line(delta):
 	sd = op('/project1/scene_director')
 	act = int(round(op('/project1/scene_director/lineTrack1')['td_act'].eval()))
@@ -170,6 +183,10 @@ def onPulse(par):
 		_step_line(1)
 	elif n == 'Prevline':
 		_step_line(-1)
+	elif n == 'Previewopen':
+		_preview(True)
+	elif n == 'Previewclose':
+		_preview(False)
 	return
 
 

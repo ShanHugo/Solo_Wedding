@@ -6,7 +6,7 @@
    tracks = 9
    {
       name = elapsed_seconds
-      data_rle = 475.133 
+      data_rle = 610.25 
    }
    {
       name = time_remaining
@@ -38,7 +38,7 @@
    }
    {
       name = scene_elapsed_seconds
-      data_rle = 175.133 
+      data_rle = 310.25 
    }
 
 }

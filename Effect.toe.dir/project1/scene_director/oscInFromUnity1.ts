@@ -1,14 +1,14 @@
 65538
 6
-241
-240
+548
+547
 0
 0
 1
 1
 0
-241
-241
+548
+548
 0
 60
 Alive
@@ -25,7 +25,7 @@ CardID
 1
 {
    rate = 60
-   start = 241
+   start = 548
    tracklength = 1
    tracks = 6
    {
