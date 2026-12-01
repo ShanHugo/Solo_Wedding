@@ -9,7 +9,7 @@ ext0name 256 ""
 ext0promote 256 on
 parentshortcut 256 Annotate
 clone 17 "" "op.TDAnnotate.op('annotate', includeUtility=True)"
-Bodytext 67108928 ﻿"Unity OSC 輸入、同步比對、句子時間軸、場景計時、待機狀態；callbacks 在各自下方"
+Bodytext 67108928 ﻿"句子時間軸、場景計時、待機狀態（Show 分頁「開始／回待機」按鈕控制）；callbacks 在各自下方"
 Titletext 67108928 "Timeline & Sync"
 Version 67109184 1.0
 Bodymaxwidth 67109056 1000

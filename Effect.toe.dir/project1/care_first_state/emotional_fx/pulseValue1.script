@@ -6,15 +6,15 @@
    tracks = 5
    {
       name = pulse
-      data_rle = 0 
+      data_rle = 0.0685482 
    }
    {
       name = pulse_prev
-      data_rle = 0 
+      data_rle = 0.0685482 
    }
    {
       name = activity
-      data_rle = 0 
+      data_rle = 0.305811 
    }
    {
       name = ripple_progress
@@ -22,7 +22,7 @@
    }
    {
       name = last_beat_amp
-      data_rle = 0 
+      data_rle = 0.858426 
    }
 
 }

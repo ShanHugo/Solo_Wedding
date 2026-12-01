@@ -35,14 +35,6 @@ ACTIVE_SCENE_INDICES = (1,)  # Act 2 only - handGrab1 stays live through Act 3
 WEARY_PATH = '/project1/care_second_state/feeding_state/wearinessState1'
 LINETRACK_PATH = '/project1/scene_director/lineTrack1'
 EFFECTCTRL_PATH = '/project1/effect_controller/effectController1'
-OSC_PATH = '/project1/scene_director/oscInFromUnity1'
-OSCSYNC_PATH = '/project1/scene_director/oscSync1'
-# The visitor wears the Unity side and never sees TD - TD is for the audience
-# outside. So when Unity reports its own feed count (cumulative /FeedCount,
-# sent every frame, reset to 0 per visitor), that count is the truth and TD
-# mirrors it: a dropped UDP packet is simply corrected by the next frame.
-# The camera gesture then only drives the 'carrying' visual. Without a live
-# Unity (or before Unity sends the channel) TD falls back to the camera.
 # bowlMarker1/mouthLight1's fillalpha both multiply by (1.0 - weary), so once
 # weary kicks in (feeding_count > Weariedafterfeed) the light points go fully
 # transparent - invisible. Feeding must stop registering at that same moment,
@@ -55,10 +47,8 @@ _state = {
 	'carrying_since': None,
 	'feeding_count': 0,
 	'feeding_warmth': 0.0,
-	'feed_source': 0.0,
 	'line_burst': False,
 	'line_burst_at': None,
-	'unity_armed': False,
 }
 
 
@@ -73,7 +63,7 @@ def onSetupParameters(scriptOp: scriptCHOP):
 	p[0].normMin = 0
 	p[0].normMax = 0.5
 	p = page.appendPulse('Resetfeeding', label='Reset Feeding Progress')
-	page = scriptOp.appendCustomPage('FollowUnity')
+	page = scriptOp.appendCustomPage('Burst')
 	p = page.appendMenu('Burstmode', label='What Floods The Screen Red')
 	p[0].menuNames = ['both', 'feed', 'line']
 	p[0].menuLabels = ['Either the feeds or the line', 'Feed count only', 'Subtitle line only']
@@ -89,41 +79,7 @@ def onSetupParameters(scriptOp: scriptCHOP):
 	p[0].val = 0.0
 	p[0].normMin = 0.0
 	p[0].normMax = 20.0
-	p = page.appendToggle('Followunityfeed', label='Count Feeds From Unity When Live')
-	p[0].default = True
-	p[0].val = True
-	p = page.appendStr('Unityfeedchannel', label='Unity Feed Count Channel')
-	p[0].default = 'FeedCount'
-	p[0].val = 'FeedCount'
 	return
-
-
-def _unity_feed_count(scriptOp):
-	# Unity's cumulative feed count, or None when TD should use the camera
-	try:
-		if not scriptOp.par.Followunityfeed.eval():
-			return None
-		sy = op(OSCSYNC_PATH)
-		if sy is None or sy['unity_live'].eval() < 0.5:
-			return None
-		osc = op(OSC_PATH)
-		ch = osc.chan(scriptOp.par.Unityfeedchannel.eval()) if osc is not None else None
-		if ch is None:
-			return None
-		v = max(0, int(round(ch.eval())))
-		# Unity's counter is the CURRENT LEVEL's interact count, and for a few frames
-		# after Act 2 opens it still holds Act 1's last level (a CheckDetectionArea
-		# with 5 areas, so it reads 5) - straight through TD's burst threshold of 3,
-		# which flooded the screen red the instant Act 2 began. Wait until it has
-		# actually read 0 since entering Act 2 before believing it. Unity has its own
-		# arming latch now too; this is the guard for an older Unity build.
-		if not _state['unity_armed']:
-			if v != 0:
-				return None
-			_state['unity_armed'] = True
-		return v
-	except Exception:
-		return None
 
 
 def onPulse(par):
@@ -154,7 +110,6 @@ def onCook(scriptOp: scriptCHOP):
 		_state['feeding_warmth'] = 0.0
 		_state['line_burst'] = False
 		_state['line_burst_at'] = None
-		_state['unity_armed'] = False
 		w = op(WEARY_PATH)
 		if w is not None:
 			w.store('weary_cached', 0.0)
@@ -162,8 +117,8 @@ def onCook(scriptOp: scriptCHOP):
 
 	# 「我真的受不了了！」 - the red flood and the cracks ARE the picture of that line,
 	# so the line can fire them on its own. Published as a separate flag rather than
-	# by inflating feeding_count: that count mirrors Unity's real number of feeds and
-	# must not start lying about it (and it also scales the recoil).
+	# by inflating feeding_count: that count is the visitor's real number of feeds
+	# and must not start lying about it (and it also scales the recoil).
 	_burst_mode = str(scriptOp.par.Burstmode.eval()) if hasattr(scriptOp.par, 'Burstmode') else 'feed'
 	if is_active_scene and _burst_mode in ('line', 'both'):
 		_lt = op(LINETRACK_PATH)
@@ -195,7 +150,6 @@ def onCook(scriptOp: scriptCHOP):
 			('feeding_triggered', 0.0),
 			('feeding_count', float(_state['feeding_count'])),
 			('feeding_warmth', _state['feeding_warmth']),
-			('feed_source', _state['feed_source']),
 			('burst_line', 1.0 if _burst_now else 0.0),
 		]:
 			chan = scriptOp.appendChan(name)
@@ -204,8 +158,6 @@ def onCook(scriptOp: scriptCHOP):
 
 	feeding_triggered = 0.0
 	now = absTime.seconds
-	unity_count = _unity_feed_count(scriptOp)
-	_state['feed_source'] = 1.0 if unity_count is not None else 0.0
 
 	try:
 		bowl = op(BOWL_PATH)
@@ -238,11 +190,10 @@ def onCook(scriptOp: scriptCHOP):
 
 			elif _state['carrying'] and mouth_reached and not _state.get('await_leave'):
 				_state['await_leave'] = True
-				if unity_count is None:
-					feeding_triggered = 1.0
-					_state['feeding_count'] += 1
-					gain = scriptOp.par.Warmthperfeed.eval()
-					_state['feeding_warmth'] = min(1.0, _state['feeding_warmth'] + gain)
+				feeding_triggered = 1.0
+				_state['feeding_count'] += 1
+				gain = scriptOp.par.Warmthperfeed.eval()
+				_state['feeding_warmth'] = min(1.0, _state['feeding_warmth'] + gain)
 				_state['carrying'] = False
 				_state['carrying_since'] = None
 
@@ -253,15 +204,6 @@ def onCook(scriptOp: scriptCHOP):
 				_state['carrying_since'] = None
 	except Exception as e:
 		scriptOp.store('last_error', '[t=%.1fs] %s' % (absTime.seconds, e))
-
-	if unity_count is not None and unity_count > _state['feeding_count']:
-		# never counts down: Unity returning to 0 for the next visitor is
-		# handled by this node's own reset on entering Act 2
-		gained = unity_count - _state['feeding_count']
-		feeding_triggered = 1.0
-		_state['feeding_count'] = unity_count
-		gain = scriptOp.par.Warmthperfeed.eval() * gained
-		_state['feeding_warmth'] = min(1.0, _state['feeding_warmth'] + gain)
 
 	# published to storage as well: wearinessState1/pressState1/feedPulseTrigger1
 	# are in a cook dependency loop with this node, so reading these as CHANNELS
@@ -274,7 +216,6 @@ def onCook(scriptOp: scriptCHOP):
 		('feeding_triggered', feeding_triggered),
 		('feeding_count', float(_state['feeding_count'])),
 		('feeding_warmth', _state['feeding_warmth']),
-		('feed_source', _state['feed_source']),
 		('burst_line', 1.0 if _burst_now else 0.0),
 	]:
 		chan = scriptOp.appendChan(name)

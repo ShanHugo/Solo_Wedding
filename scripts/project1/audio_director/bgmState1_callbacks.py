@@ -116,7 +116,7 @@ def onCook(scriptOp):
 	sd = op(SD_PATH)
 	muted = bool(sd.par.Bgmmute.eval()) if (sd is not None and hasattr(sd.par, 'Bgmmute')) else False
 	level = sd.par.Bgmmaster.eval() if (sd is not None and hasattr(sd.par, 'Bgmmaster')) else 0.5
-	# standby: Unity is on its own start screen, so the music drops to a bed
+	# standby: between visitors, so the music drops to a bed
 	# rather than stopping - a silent room reads as "broken", not as "waiting"
 	sb = op('/project1/scene_director/standbyState1')
 	if sb is not None and sb['fade'] is not None:

@@ -18,11 +18,11 @@
    }
    {
       name = pose_x
-      data_rle = 0.5 
+      data_rle = 0.361601 
    }
    {
       name = pose_y
-      data_rle = 0.5 
+      data_rle = 0.0154868 
    }
 
 }

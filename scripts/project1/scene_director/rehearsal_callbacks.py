@@ -3,7 +3,7 @@ Rehearsal panel for scene_director (Rehearsal page).
 
 Manualoverride pins which act is shown AND, since lineTrack1 now reads it, which
 act's lines are used; Manuallines pins the line itself. The pulses below reach
-into the same state the real gestures / Unity would set, so the piece can be
+into the same state the real gestures would set, so the piece can be
 stepped through by hand with nobody in front of the camera.
 
 me - this DAT
@@ -137,6 +137,28 @@ def _reset_all():
 				_seek_scene_start('scene%d' % act)
 
 
+def _session_start():
+	# A new visitor: leave standby and run the piece from Act 1, Line 1 with
+	# every act's state cleared. Rehearsal pins are released so the timeline,
+	# not the panel, decides what is on screen.
+	sd = op(SD)
+	if sd is None:
+		return
+	sd.par.Manualoverride = False
+	sd.par.Manuallines = False
+	_reset_all()
+	st = op('/project1/scene_director/sceneTimer1')
+	if st is not None:
+		st.par.Restarttimer.pulse()
+	sd.store('in_session', True)
+
+
+def _session_standby():
+	sd = op(SD)
+	if sd is not None:
+		sd.store('in_session', False)
+
+
 def _preview(open_it):
 	# Show page buttons: the large preview window (masterOut1) opens and
 	# closes from here, so nobody has to dive into scene_director for it.
@@ -183,6 +205,10 @@ def onPulse(par):
 		_step_line(1)
 	elif n == 'Prevline':
 		_step_line(-1)
+	elif n == 'Sessionstart':
+		_session_start()
+	elif n == 'Sessionstandby':
+		_session_standby()
 	elif n == 'Previewopen':
 		_preview(True)
 	elif n == 'Previewclose':
@@ -212,7 +238,7 @@ def _seek_scene_start(scene_name):
 	line = 1
 	if sd.par.Manuallines.eval():
 		line = max(1, min(LINES_PER_ACT[act], int(sd.par.Manualline.eval())))
-	mod._seek_timeline_to(act, line, lt, nudge=False)
+	mod._seek_timeline_to(act, line, lt)
 
 
 def onValueChange(par, prev):

@@ -6,11 +6,11 @@
    tracks = 9
    {
       name = table_visible
-      data_rle = 0 
+      data_rle = 1 
    }
    {
       name = fly_progress
-      data_rle = 1 
+      data_rle = 0 
    }
    {
       name = flying
@@ -18,11 +18,11 @@
    }
    {
       name = moved
-      data_rle = 1 
+      data_rle = 0 
    }
    {
       name = landed
-      data_rle = 1 
+      data_rle = 0 
    }
    {
       name = card_x
@@ -30,15 +30,15 @@
    }
    {
       name = card_y
-      data_rle = 0.37 
+      data_rle = 0.32 
    }
    {
       name = card_alpha
-      data_rle = 0 
+      data_rle = 1 
    }
    {
       name = landed_seconds
-      data_rle = 246.733 
+      data_rle = 0 
    }
 
 }

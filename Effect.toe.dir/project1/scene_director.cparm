@@ -23,6 +23,8 @@ pages 2 ManualControl Show
 772804867 Bgmmute "Mute BGM" 1 1 0 0 1 1 1 2 0 "" "" ManualControl 16
 772804865 Bgmmaster "BGM Master Volume" 1 1 0 0 1 1 1 2 0.5 "" "" ManualControl 16.5
 772804879 Manualstandby "Standby Screen" 1 1 0 0 1 1 1 2 0 auto "" ManualControl 4097 3 auto "Auto (Unity act 0 = standby)" on "Force standby on" off "Force standby off" 17.5
--1374678779 Previewopen ﻿開啟預覽視窗 1 1 0 0 1 1 1 2 0 "" "" Show 18.5
-772804869 Previewclose ﻿關閉預覽視窗 1 1 0 0 1 1 1 2 0 "" "" Show 19.5
+-1374678779 Previewopen ﻿開啟預覽視窗 1 1 0 0 1 1 1 2 0 "" "" Show 6
+772804869 Previewclose ﻿關閉預覽視窗 1 1 0 0 1 1 1 2 0 "" "" Show 7
+772804869 Sessionstart ﻿開始（第一幕） 1 1 0 0 1 1 1 2 0 "" "" Show 0
+772804869 Sessionstandby ﻿回待機 1 1 0 0 1 1 1 2 0 "" "" Show 1
 ?

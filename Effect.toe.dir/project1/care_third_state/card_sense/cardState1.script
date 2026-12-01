@@ -14,11 +14,11 @@
    }
    {
       name = card_x
-      data_rle = 0.576254 
+      data_rle = 0.46222 
    }
    {
       name = card_y
-      data_rle = 0.220728 
+      data_rle = 0.156515 
    }
 
 }

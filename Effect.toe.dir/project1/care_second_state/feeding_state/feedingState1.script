@@ -3,7 +3,7 @@
    rate = 60
    start = 0
    tracklength = 1
-   tracks = 6
+   tracks = 5
    {
       name = carrying
       data_rle = 0 
@@ -18,10 +18,6 @@
    }
    {
       name = feeding_warmth
-      data_rle = 0 
-   }
-   {
-      name = feed_source
       data_rle = 0 
    }
    {
