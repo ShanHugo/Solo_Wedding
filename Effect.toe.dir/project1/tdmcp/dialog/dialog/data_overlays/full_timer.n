@@ -1,0 +1,6 @@
+COMP:container
+v 1280 613 1
+tile -300 -800 160 130
+flags =  picked on current on viewer 1 parlanguage 0
+color 0.67 0.67 0.67 
+end

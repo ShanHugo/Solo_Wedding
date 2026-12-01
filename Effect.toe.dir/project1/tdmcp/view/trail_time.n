@@ -1,0 +1,10 @@
+CHOP:trail
+tile 275 -325 130 90
+flags =  current on viewer 1 parlanguage 0
+inputs
+{
+0 	select_chop
+}
+color 0.669186 0.669767 0.670446 
+view -1 5 -1 1 0.034375 -1.5 1.5 4 3 2456 20 0 1 *
+end

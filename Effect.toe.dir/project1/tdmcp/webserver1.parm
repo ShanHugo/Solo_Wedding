@@ -1,0 +1,9 @@
+?
+active 529 on "parent().par.Active.eval() and not (parent().par.Usehttps.eval() and not bool(parent().fetch('mcp_certs_ready', False)))" parent().par.Active
+port 563 13316 parent.TDMCP.par.Port parent.TDMCP.par.Port
+localaddress 17 "" "'127.0.0.1' if parent().par.Addressscope.eval() == 'localhost' else ''"
+callbacks 0 webserver1_callbacks
+secure 529 on "parent().par.Usehttps.eval() and bool(parent().fetch('mcp_certs_ready', False))" parent().par.Usehttps
+password 1024 ""
+language 0 text
+?

@@ -1,15 +1,15 @@
 65538
 3
-11
-0
+534
+523
 0
 0
 1
 1
 0
-0
-11
-16207
+523
+534
+16208
 60
 hands_present
 0
@@ -22,7 +22,7 @@ pose_y
 0
 {
    rate = 60
-   start = 0
+   start = 523
    tracklength = 12
    tracks = 3
    {

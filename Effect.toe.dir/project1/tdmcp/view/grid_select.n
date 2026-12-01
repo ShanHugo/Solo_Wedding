@@ -1,0 +1,5 @@
+TOP:select
+tile 175 -125 130 90
+flags =  viewer 1 parlanguage 0
+color 0.668981 0.669708 0.670558 
+end

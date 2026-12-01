@@ -1,0 +1,20 @@
+?
+winop 0 ..
+title 16 "MCP Authorization" me
+justifyoffsetto 0 primarydisplay
+justifyh 0 center
+justifyv 0 center
+single 0 cursordisplay
+dpiscaling 0 native
+borders 0 off
+alwaysontop 0 on
+ext1object 0 ""
+ext1name 0 ""
+ext1promote 0 off
+ext2object 0 ""
+ext2name 0 ""
+ext2promote 0 off
+ext3object 0 ""
+ext3name 0 ""
+ext3promote 0 off
+?

@@ -1,0 +1,5 @@
+TOP:constant
+tile 0 0 130 90
+flags =  viewer 1 parlanguage 0
+color 0.4 0.55 0.4 
+end

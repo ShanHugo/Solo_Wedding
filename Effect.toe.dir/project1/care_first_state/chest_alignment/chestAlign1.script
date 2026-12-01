@@ -6,15 +6,15 @@
    tracks = 4
    {
       name = chest_x
-      data_rle = 0.533175 
+      data_rle = 0.439338 
    }
    {
       name = chest_y
-      data_rle = 0.000340387 
+      data_rle = -0.12796 
    }
    {
       name = chest_alignment_score
-      data_rle = 0.409821 
+      data_rle = 0 
    }
    {
       name = body_found

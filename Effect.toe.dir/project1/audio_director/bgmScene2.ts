@@ -1,24 +1,24 @@
 65538
 0
-418215
-417480
+145530
+144795
 0
 0
 1
 1
 0
-417481
-418215
+144796
+145530
 0
 44100
 {
    rate = 44100
-   start = 417481
+   start = 144796
    tracklength = 735
    tracks = 2
    {
       name = chan1
-      data_rle = @735 -0 
+      data_rle = @735 0 
    }
    {
       name = chan2

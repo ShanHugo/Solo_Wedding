@@ -1,0 +1,28 @@
+?
+pageindex 0 3
+text 0 Deny
+callbacks 0 text_callbacks
+font 0 Roboto
+typeface 0 Bold
+bold 0 on
+fontsize 0 18
+fontcolorr 0 0.92549
+fontcolorg 0 0.929412
+fontcolorb 0 0.937255
+x 0 140
+y 0 14
+w 0 106
+h 0 44
+hmode 0 fill
+vmode 0 fill
+clickthrough 0 on
+ext1object 0 ""
+ext1name 0 ""
+ext1promote 0 off
+ext2object 0 ""
+ext2name 0 ""
+ext2promote 0 off
+ext3object 0 ""
+ext3name 0 ""
+ext3promote 0 off
+?

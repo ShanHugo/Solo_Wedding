@@ -1,0 +1,24 @@
+?
+pageindex 0 3
+text 0 "MCP CLI Proxy"
+callbacks 0 text_caller_callbacks
+font 0 Consolas
+fontsize 0 16
+alignx 0 left
+x 0 30
+y 0 191
+h 0 35
+clickthrough 0 on
+bgcolorr 0 0.364706
+bgcolorg 0 1
+bgcolorb 0 0
+ext1object 0 ""
+ext1name 0 ""
+ext1promote 0 off
+ext2object 0 ""
+ext2name 0 ""
+ext2promote 0 off
+ext3object 0 ""
+ext3name 0 ""
+ext3promote 0 off
+?

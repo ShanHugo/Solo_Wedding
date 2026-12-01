@@ -1,0 +1,6 @@
+DAT:text
+tile 525 0 130 90
+flags =  picked on current on viewer 1 parlanguage 0
+color 0.670543 0.669961 0.668992 
+view -1 8 0 1 1 1 0 -29.2954 0 0 1 1 0
+end

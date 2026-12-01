@@ -1,0 +1,28 @@
+?
+pageindex 0 6
+pixeldat 0 glsl1_pixel
+vec0name 0 uRole
+x 0 210
+y 0 23
+w 0 137
+h 0 54
+vec1name 0 uHover
+vec1valuex 0 0
+vec1valuey 0 0
+vec1valuez 0 0
+vec1valuew 0 0
+vec2name 0 uPress
+vec2valuex 0 0
+vec2valuey 0 0
+vec2valuez 0 0
+vec2valuew 0 0
+ext1object 0 ""
+ext1name 0 ""
+ext1promote 0 off
+ext2object 0 ""
+ext2name 0 ""
+ext2promote 0 off
+ext3object 0 ""
+ext3name 0 ""
+ext3promote 0 off
+?

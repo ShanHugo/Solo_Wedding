@@ -1,0 +1,9 @@
+TOP:glslmulti
+tile -380 0 130 90
+flags =  viewer 1 parlanguage 0
+inputs
+{
+0 	slice_select
+}
+color 0.67 0.67 0.67 
+end

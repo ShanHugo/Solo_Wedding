@@ -1,0 +1,12 @@
+?
+pages 2 Extract Status
+772804869 Extractall "Extract All" 1 1 0 0 1 1 1 2 0 "" "" Extract 0
+772804869 Stop Stop 1 1 0 0 1 1 1 2 0 "" "" Extract 1
+772804869 Reset Reset 1 1 0 0 1 1 1 2 0 "" "" Extract 2
+772804866 Batchsize "Batch Size" 1 3 1 0 3 50 20 2 10 "" "" Extract 3
+-1374678779 Extractsingle "Extract Single" 1 1 0 0 1 1 1 2 0 "" "" Extract 4
+772804868 Singletype "Operator Type" 1 1 0 0 1 1 1 2 0 "" "" Extract 5
+772804868 Status Status 1 1 0 0 1 1 1 2 0 Idle "" Status 6
+772804866 Processed Processed 1 1 0 0 1 1 1 2 0 "" "" Status 7
+772804866 Total Total 1 1 0 0 1 1 1 2 0 "" "" Status 8
+?

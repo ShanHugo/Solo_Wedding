@@ -1,0 +1,6 @@
+DAT:table
+tile 0 0 130 90
+flags =  picked on current on viewer 1 parlanguage 0
+color 0.667912 0.66921 0.670437 
+view -1 8 0 1 1 1 0 0 0 0 1 1 0
+end

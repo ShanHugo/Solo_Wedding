@@ -1,0 +1,158 @@
+# TouchDesigner MCP
+
+## Workflow
+
+1. **Scout** — `project_info` (get `rootPath`), then `list_operators(path, depth=2)`
+2. **Plan** — decide operators, positions, connections. `get_help` for par names before building
+3. **Build** — prefer `build_network` over individual `create_operator` + `wiring`. Phase: COMPs/in-out → sources → processing → wiring → parameters → init pulses
+4. **Review** — `get_errors(path)`, `inspect_values` on key outputs, `get_connections(graph=true)`. Trace errors upstream
+
+## Critical Rules
+
+- **Always `get_help` first** — TD abbreviates unpredictably (`resolutionw` not `width`, `lag1` not `lag`). Never guess par names or menu values. Batch types in one call
+- **End chains with null** — `nullCHOP`, `nullTOP`, `nullSOP`, `nullPOP`. Reference nulls, not processing ops
+- **Naming**: `optype_purpose` (`null_output`, `noise_pos`, `cam_main`)
+- **Paths**: relative only. Sibling = name only, child = `./`, cross-COMP = `parent.Shortcut`. Never absolute, never `../`
+- **Parent shortcuts**: CamelCase, capital first, on every COMP others reference (`parent.Project`)
+- **Never `absTime.seconds`** — use `lfoCHOP`, `speedCHOP` or `timerCHOP`
+- **Set textDAT `language`** — defaults to `plain`; set `python`, `glsl`, etc.
+
+## Layout
+
+- **Horizontal**: 175px. **Vertical**: 125px between parallel chains
+- **Flow**: left-to-right, main chain at Y=0
+- **Multi-input**: stack sources vertically at same X, target right. Input 0 = highest Y
+- **Helper ops**: directly above target, same X
+- **selectCHOP `chop` param** for remote refs
+
+## TOP — Texture Operators
+
+Sources: `noiseTOP`, `rampTOP`, `constantTOP`, `renderTOP`, `moviefileinTOP`, `feedbackTOP`
+Processing: `levelTOP`, `blurTOP`, `compositeTOP`, `transformTOP`, `cropTOP`, `fitTOP`, `glslmultiTOP`
+
+- **constantTOP defaults to white (1,1,1,1)** — set `colorr/g/b=0`, `alpha=0` for black
+- **compositeTOP**: input 0 = foreground, input 1 = background
+- **renderTOP** needs `geometry` + `camera` pars set
+- **cameraCOMP projection**: menu value is `ortho` not `orthographic`
+- **Format**: `rgba8fixed` (default, clamps [0,1]), `rgba32float` (data/HDR/feedback), `rgba16float` (depth)
+- **Resolution**: inherits from first input. No input = project resolution
+- **Feedback pattern**: constantTOP → feedbackTOP → glslmultiTOP → nullTOP. feedbackTOP `top` = downstream null
+- **feedbackTOP resolution**: set `outputresolution='custom'` for consistency across reset
+- **choptoTOP**: `dataformat` controls packing (`r`/`rg`/`rgb`/`rgba`), use `rgba32float` for data
+
+## CHOP — Channel Operators
+
+Sources: `lfoCHOP`, `noiseCHOP`, `timerCHOP`, `constantCHOP`, `parameterCHOP`, `audiodevinCHOP`
+Processing: `mathCHOP`, `functionCHOP`, `lookupCHOP`, `filterCHOP`, `lagCHOP`, `limitCHOP`, `selectCHOP`, `shuffleCHOP`
+Conversion: `poptoCHOP` (GPU→CPU), `dattoCHOP` (`output=chanpercol`, `firstrow=names`)
+
+- **lagCHOP pars: `lag1`/`lag2`** not `lag`
+- **parameterCHOP**: enable `builtin=true` to capture `tx`/`ty`/`tz` (default only captures custom pars)
+- **logicCHOP gt/lt does NOT compare against boundmin** — use mathCHOP (subtract threshold) + logicCHOP `convert=pos`
+- **CHOPs without downstream don't cook** — add nullCHOP
+- **feedbackCHOP starts empty** — bootstrap with switchCHOP + constantCHOP
+- **triggerCHOP won't re-fire if input stays high** — use chopexecuteDAT `onOffToOn`
+- **Prefer `functionCHOP`/`mathCHOP`** over `expressionCHOP` for pure math
+- **selectCHOP**: `chop` par for remote refs, `channames` supports patterns (`[xyz]`, `[0-2]`)
+- **constantCHOP sequences**: `const0name`/`const0value`, `const1name`/`const1value`, etc.
+- Set `cooktype=selective` on output nulls that don't need per-frame updates
+- Reference: `op('null_name')['channel']`
+
+## POP — Point Operators (GPU)
+
+**Always prefer POPs over SOPs.** Different family with different operators.
+
+Core: `gridPOP`, `spherePOP`, `noisePOP`, `feedbackPOP`, `particlePOP`, `glslPOP`, `attributePOP`, `nullPOP`
+Forces: `forcePOP`, `forceradialPOP`, `mathmixPOP`, `neighborPOP`
+
+- **Points alone don't render** — set Connectivity on generators for Point Primitives
+- **geometryCOMP setup**: create → **delete auto-torus** → POP chain → `display=true render=true` on output nullPOP
+- **Feedback lifecycle**: `initializepulse` → `startpulse` → `play`. Reinit after attribute changes
+- **Custom attributes**: `attr` sequence (`attr0name`, `attr0type`). Must exist before writing in GLSL
+- **glslPOP**: write to auto-docked `<name>_compute` DAT only. Delete unused docked DATs
+- **`vec` not `const`** for runtime uniforms — `const` recompiles every frame
+- **`TDPerlinNoise()` NOT available** in compute shaders
+- **POP uniforms auto-declared as `float`** — don't redeclare
+- **poptoCHOP** channels: `attr_component` (`P_0`, `P_1`, `P_2`)
+- **Avoid SOPs inside geometryCOMPs** — use `spherePOP` not `sphereSOP`
+- Conservative forces: gravity ~0.1-0.2, damping ~0.98
+
+## SOP — Surface Operators (CPU)
+
+**Prefer POPs.** SOPs only when no POP equivalent exists (booleans, UV unwrap).
+Common: `gridSOP`, `sphereSOP`, `boxSOP`, `textSOP`, `transformSOP`, `noiseSOP`, `mergeSOP`, `nullSOP`
+Convert to GPU: `soptoPOP`
+
+## COMP — Components
+
+- `baseCOMP` (container), `containerCOMP` (UI panel), `geometryCOMP` (3D rendering)
+- **Create in* ops before wiring** — baseCOMP has no connectors until `inTOP`/`inCHOP`/etc. exists inside
+- **in* `connectorder`** — set explicitly with multiple in* ops (0=top, 1=next)
+- **~20 ops per COMP** — decompose into sub-baseCOMPs
+- **Default input**: wire default source to in* input 0
+- **Clone pattern**: master with custom pars, copies via `clone` par. Never edit clone internals
+- **Custom par naming**: uppercase first letter, then lowercase + digits: `Campadding` not `camPadding`
+- Custom pars: `edit_custom_parameters` tool
+
+## MAT — Materials
+
+- **pointspriteMAT** for particles/points — constantMAT/pbrMAT makes points invisible
+- **pbrMAT renders black without env light**: needs `environmentlightCOMP` + `moviefileinTOP`
+- **pbrMAT `metallic` defaults to 1** — set `metallic=0` for non-metallic
+- **pbrMAT on POPs**: needs `normalPOP` with `tang=alwayscompute`
+- **pbrMAT reads vertex Tex, not point Tex** — use `attributeconvertPOP(convertop=pointtovert)`
+- **constantMAT**: flat color, no lighting
+- **glslMAT**: use `#ifdef TD_VERTEX_SHADER`/`#ifdef TD_PIXEL_SHADER` guards. Always `TDDeform(TDPos())`
+- Placement: inside geometryCOMP = `./mat_name`, sibling = name only
+
+## DAT — Data Operators
+
+- `textDAT` for code (**set `language`!**), `tableDAT` for row/column data
+- **parameterexecuteDAT**: `op=..`, `pars=*`, `builtin=False`. Callbacks: `onValueChange(par, prev)`, `onPulse(par)`
+- **chopexecuteDAT**: `onOffToOn`, `onValueChange`
+- Table access: `op('table')['rowName', 'colName']` or `op('table')[rowIdx, colIdx]`
+- No HTTP/heavy compute in callbacks — use `run(delayFrames=1)`
+
+## GLSL Shaders
+
+Contexts: `glslmultiTOP` (prefer over glslTOP), `glslMAT`, `glslPOP` (compute)
+
+- **Always `TDOutputSwizzle()`** on color outputs
+- **No `#version`** — TD auto-injects
+- **`texture()` not `texture2D()`**
+- **`out vec4 fragColor`**, `vUV.st` for UVs, `uTDOutputInfo.res.zw` for resolution
+- **`rgba32float`** for data textures — 8-bit clamps [0,1]
+- **Docked DAT pattern**: auto-creates `<name>_pixel`, `<name>_compute`, `<name>_info`. Rename and reuse, never create separate textDATs
+- **TOP/MAT uniforms NOT auto-declared** — must declare `uniform float uName;` in shader
+- **POP uniforms ARE auto-declared** (as float) — don't redeclare
+- **`vec` = runtime uniform, `const` = recompiles on change** (glslPOP)
+- Naming: uniforms `uName`, samplers `sName`
+- **`centroid`** is reserved in GLSL 4.60
+- **Delta time**: `1.0/me.time.rate` or `absTime.stepSeconds`
+
+## Python Extensions
+
+- Three pieces: textDAT (`language=python`) + `ext0object` + `ext0promote=True`
+- **ext0object**: constant-mode string, NOT expression: `me.mod("NameEXT").Name(me)`
+- **ext0promote exposes methods only** — use `@property` for data
+- **parameterexecuteDAT required** for custom par change callbacks
+- **`pulse_parameter` with `reinitextensions`** after editing extension code
+- Lifecycle: `__init__(ownerComp)` → `onInitTD()` → `onDestroyTD()`
+- **scriptTOP `copyNumpyArray()`** — only inside `onCook`
+- Cross-COMP import: `op('comp').mod.datName`
+
+## Instancing
+
+- `instancing=true`, `instanceop` = data source (CHOP/DAT/TOP)
+- `instancefirstrow=names` — **must be lowercase**
+- Transforms: `instancetx/ty/tz`, `instancerx/ry/rz`, `instancesx/sy/sz`
+- Split sources: `instancetop` (translate OP), `instancerop` (rotate OP), `instancesop` (scale OP)
+- OP paths resolve from inside geometryCOMP — use `{"expr": "parent.Shortcut.op('chop')"}`
+- Rotate-to-vector: `instancerottoop` + `instancerottox/y/z`
+
+## Common Pitfalls
+
+- **mathmixPOP/mathcombinePOP** sequences start empty — set `numBlocks` before accessing `comb0oper`
+- **lookuptexturePOP** defaults `lookupindexattr` to position, not Tex
+- **Prefer expressions over exports** — pars stay editable in UI
+- **Prefer operators over Python** for animation

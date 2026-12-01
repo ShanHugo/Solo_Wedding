@@ -1,0 +1,6 @@
+DAT:execute
+tile 600 -150 130 90
+flags =  viewer 1 parlanguage 0
+color 0.666993 0.668712 0.670073 
+view -1 8 0 1 1 1 0 -1.88608 0 0 1 1 0
+end

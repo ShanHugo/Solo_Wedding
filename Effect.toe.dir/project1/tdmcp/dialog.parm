@@ -1,0 +1,16 @@
+?
+w 0 640
+h 0 480
+display 0 off
+top 0 ./null_chrome
+topfill 0 best
+ext1object 0 ""
+ext1name 0 ""
+ext1promote 0 off
+ext2object 0 ""
+ext2name 0 ""
+ext2promote 0 off
+ext3object 0 ""
+ext3name 0 ""
+ext3promote 0 off
+?

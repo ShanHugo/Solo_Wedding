@@ -1,0 +1,10 @@
+COMP:glsl
+v 3307.03 -476.254 6.60154
+tile -125 350 160 130
+flags =  viewer 1 parlanguage 0
+inputs
+{
+0 	container1
+}
+color 0.67 0.67 0.67 
+end

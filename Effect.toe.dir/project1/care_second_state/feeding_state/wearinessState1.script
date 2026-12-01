@@ -18,7 +18,7 @@
    }
    {
       name = relief
-      data_rle = 1 
+      data_rle = 0 
    }
    {
       name = recoil

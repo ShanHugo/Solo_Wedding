@@ -1,0 +1,7 @@
+DAT:text
+tile 350 -125 130 90
+flags =  viewer 1 parlanguage 0
+color 0.668981 0.669708 0.670558 
+dock grid_shader
+view -1 8 0 1 1 1 0 -4.60571 0 0 1 1 0
+end

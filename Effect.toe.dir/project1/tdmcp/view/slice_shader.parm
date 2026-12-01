@@ -1,0 +1,13 @@
+?
+pixeldat 0 slice_shader_pixel
+computedat 0 slice_shader_compute
+vec0name 0 uSlice
+vec0valuex 0 16
+vec0valuey 0 0
+vec0valuez 0 0
+vec0valuew 0 0
+outputresolution 0 custom
+resolutionw 0 32
+resolutionh 0 32
+format 0 rgba32float
+?

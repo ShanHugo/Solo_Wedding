@@ -1,0 +1,7 @@
+DAT:text
+tile 325 200 130 90
+flags =  viewer 1 parlanguage 0
+color 0.67 0.67 0.67 
+dock glsl2
+view -1 8 0 1 1 1 0 -10.5135 0 0 1 1 0
+end

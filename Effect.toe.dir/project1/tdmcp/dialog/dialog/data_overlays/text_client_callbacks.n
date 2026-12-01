@@ -1,0 +1,6 @@
+DAT:text
+tile -300 -400 160 130
+flags =  viewer 1 showDocked off parlanguage 0
+color 0.67 0.67 0.67 
+dock text_client
+end

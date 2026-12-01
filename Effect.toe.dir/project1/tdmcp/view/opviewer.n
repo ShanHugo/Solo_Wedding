@@ -1,0 +1,6 @@
+TOP:opview
+tile 200 350 130 72
+flags =  viewer 1 render on parlanguage 0
+color 0.670073 0.669223 0.670558 
+view -1 3 0 0 1 4 0 1 0 0 0
+end

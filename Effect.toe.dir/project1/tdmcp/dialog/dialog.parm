@@ -1,0 +1,41 @@
+?
+pageindex 0 3
+text 0 "An application wants to CONTROL this TouchDesigner instance.
+If you allow it, it can run any code, change or delete anything in
+this project, and read files this computer can reach.
+
+It calls itself (this text comes from the caller and may be a lie):
+    MCP CLI Proxy
+
+Facts the caller cannot fake:
+    Client ID:      -v5PbQx_mzr9
+    Sends code to:  127.0.0.1:24299
+
+Only allow this if you just started this application yourself.
+
+Expires in 298 s."
+type 0 multiline
+wordwrap 0 on
+callbacks 0 dialog_callbacks
+fontsize 0 16
+fontalpha 0 0
+hmode 0 fill
+vmode 0 fill
+reposition 0 window
+bgcolorr 0 0.2
+bgcolorg 0 0.2
+bgcolorb 0 0.2
+top 0 null_chrome
+align 0 verttb
+justifyh 0 left
+justifyv 0 bottom
+ext1object 0 ""
+ext1name 0 ""
+ext1promote 0 off
+ext2object 0 ""
+ext2name 0 ""
+ext2promote 0 off
+ext3object 0 ""
+ext3name 0 ""
+ext3promote 0 off
+?

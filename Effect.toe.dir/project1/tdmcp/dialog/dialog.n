@@ -1,0 +1,6 @@
+COMP:text
+v 982.859 -161.446 1.20341
+tile 0 -200 160 130
+flags =  picked on current on viewer 1 parlanguage 0
+color 0.670073 0.669223 0.670558 
+end

@@ -1,0 +1,7 @@
+DAT:text
+tile -380 -125 130 90
+flags =  viewer 1 parlanguage 0
+color 0.669186 0.669767 0.670446 
+dock slice_shader
+view -1 8 0 1 1 1 0 -1.27931 0 0 1 1 0
+end

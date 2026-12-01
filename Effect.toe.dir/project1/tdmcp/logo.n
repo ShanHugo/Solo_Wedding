@@ -1,0 +1,5 @@
+TOP:moviefilein
+tile 1000 -500 130 90
+flags =  viewer 1 parlanguage 0
+color 0.670572 0.669648 0.669218 
+end

@@ -10,11 +10,11 @@
    }
    {
       name = press_depth
-      data_rle = 0 
+      data_rle = 1 
    }
    {
       name = press_target
-      data_rle = 1 
+      data_rle = 0.35 
    }
 
 }

@@ -1,0 +1,25 @@
+?
+pageindex 0 3
+text 0 -v5PbQx_mzr9
+callbacks 0 text_client_callbacks
+font 0 Consolas
+fontsize 0 16
+alignx 0 left
+x 0 136
+y 0 121
+w 0 462
+h 0 26
+clickthrough 0 on
+bgcolorr 0 0.364706
+bgcolorg 0 1
+bgcolorb 0 0
+ext1object 0 ""
+ext1name 0 ""
+ext1promote 0 off
+ext2object 0 ""
+ext2name 0 ""
+ext2promote 0 off
+ext3object 0 ""
+ext3name 0 ""
+ext3promote 0 off
+?

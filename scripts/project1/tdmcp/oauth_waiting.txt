@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TouchDesigner MCP</title>
+<style>
+/* Palette matches the consent dialog (dialog.html). The header is a baked image
+   (oauth_header.html, see _render_waiting) so T-Star never ships; the rest uses system fonts. */
+:root{--ground:#17181c;--card:#24262b;--rule:#34363d;--rule-strong:#4a4d57;--ink:#ecedef;--muted:#aeb2bb;--faint:#80848f;--baby:#9ecbf5;--amber:#e0a84a;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100vh}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.4;display:flex;justify-content:center;align-items:center;padding:16px}
+/* The panel carries the dialog's edge: a 2px accent ring with a soft inner halo. */
+.panel{width:440px;max-width:100%;background:var(--ground);border-radius:10px;padding:32px;display:flex;flex-direction:column;gap:20px;
+box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 14px var(--halo),0 12px 40px rgba(0,0,0,.45);--accent:var(--baby);--halo:rgba(158,203,245,.22)}
+.panel.warn{--accent:var(--amber);--halo:rgba(224,168,74,.22)}
+.head{display:flex;align-items:center;gap:16px}
+.mark{height:40px;width:auto;color:var(--ink);flex:none}
+/* With the baked header present, the mark and title below it are the fallback only. */
+.head .header{display:block;height:40px;width:auto;max-width:100%}
+.head .header~*{display:none}
+.title{font-weight:700;font-size:24px;line-height:1;letter-spacing:.02em}
+.label{color:var(--faint);font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.panel.ok .label{color:var(--baby)}
+.panel.warn .label{color:var(--amber)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;animation:pulse 1.5s ease-in-out infinite}
+.panel:not(.waiting) .dot{animation:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.msg{font-size:18px;color:var(--ink);white-space:pre-line}
+.sub{color:var(--muted);font-size:14px;margin-top:6px}
+.timer{height:5px;border-radius:3px;background:var(--rule-strong);overflow:hidden}
+.timer .fill{height:100%;width:100%;background:var(--accent);border-radius:2px;transition:width 1s linear}
+.panel:not(.waiting) .timer{display:none}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}.timer .fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="panel waiting" id="panel">
+  <div class="head">__HEADER__<svg viewBox="10 52.25 59 64" class="mark"><path fill="currentColor" d="M 41.425781 92.0625 C 35.058594 90.066406 28.308594 93.527344 26.296875 99.824219 C 24.277344 106.128906 27.773438 112.8125 34.144531 114.804688 C 40.507812 116.804688 47.261719 113.339844 49.277344 107.039062 C 51.292969 100.742188 47.789062 94.058594 41.425781 92.0625 M 52.476562 68.910156 C 40.117188 73.410156 38.691406 72.761719 34.140625 60.53125 C 31.832031 54.328125 24.929688 51.175781 18.660156 53.449219 C 12.394531 55.734375 9.207031 62.570312 11.511719 68.769531 C 13.820312 74.972656 20.726562 78.128906 26.988281 75.84375 C 39.347656 71.339844 40.777344 71.996094 45.328125 84.230469 C 47.632812 90.429688 54.539062 93.585938 60.804688 91.304688 C 67.070312 89.023438 70.257812 82.1875 67.953125 75.984375 C 65.644531 69.78125 58.742188 66.625 52.476562 68.910156"/></svg><div class="title">TouchDesigner MCP</div></div>
+  <div>
+    <div class="label"><span class="dot"></span><span id="label">Waiting for approval</span></div>
+    <div class="msg" id="msg">Approve or deny the request in TouchDesigner.</div>
+    <div class="sub" id="sub">Look for the consent panel in the TouchDesigner window. Keep this tab open: it finishes the sign-in.</div>
+  </div>
+  <div class="timer"><div class="fill" id="fill"></div></div>
+</div>
+<script>
+// Pending authorizations expire server-side after 300s; the bar counts that down.
+var EXPIRY_S = 300;
+var started = Date.now();
+function tick() {
+  var panel = document.getElementById('panel');
+  if (!panel.classList.contains('waiting')) return;
+  var left = Math.max(0, 1 - (Date.now() - started) / (EXPIRY_S * 1000));
+  document.getElementById('fill').style.width = (left * 100) + '%';
+  setTimeout(tick, 1000);
+}
+function showResult(status, redirect) {
+  var panel = document.getElementById('panel');
+  var label = document.getElementById('label');
+  var msg = document.getElementById('msg');
+  var sub = document.getElementById('sub');
+  panel.classList.remove('waiting');
+  if (status === 'approved') {
+    panel.classList.add('ok');
+    label.textContent = 'Connected';
+    msg.textContent = 'Access allowed.';
+    sub.textContent = 'Returning you to your application…';
+    setTimeout(function() { window.location.href = redirect; }, 1200);
+  } else if (status === 'denied') {
+    panel.classList.add('warn');
+    label.textContent = 'Access denied';
+    msg.textContent = 'The connection was declined in TouchDesigner.';
+    sub.textContent = 'Returning you to your application…';
+    setTimeout(function() { window.location.href = redirect; }, 2000);
+  } else if (status === 'error') {
+    panel.classList.add('warn');
+    label.textContent = 'Authorization error';
+    msg.textContent = error;
+    sub.textContent = '';
+  } else {
+    panel.classList.add('warn');
+    label.textContent = 'Request expired';
+    msg.textContent = 'Nobody answered in time, or TouchDesigner stopped responding.';
+    sub.textContent = 'Connect again from your application.';
+  }
+}
+// Placeholders are replaced server-side with JSON-encoded literals (no
+// surrounding quotes here) so quotes/control chars in the value can't break
+// out of the string or the <script> element (#36).
+var authId = __AUTH_ID__;
+var error = __ERROR__;
+if (error) {
+  showResult('error');
+} else {
+  tick();
+  poll();
+}
+// Pending authorizations expire server-side after 300s. Stop a little past
+// that rather than polling forever, and give up once the server has stopped
+// answering usefully — a page that spins indefinitely is indistinguishable
+// from a hung one, which is exactly the failure this replaced (#52).
+var MAX_POLLS = 330;
+var MAX_FAILURES = 3;
+var polls = 0;
+var failures = 0;
+async function poll() {
+  if (++polls > MAX_POLLS) { showResult('expired'); return; }
+  try {
+    var r = await fetch('/authorize/status?id=' + authId);
+    var d = null;
+    try { d = await r.json(); } catch(e) {}
+    if (d && (d.status === 'approved' || d.status === 'denied')) {
+      showResult(d.status, d.redirect);
+      return;
+    }
+    if (d && d.status === 'expired') { showResult('expired'); return; }
+    // Read the body regardless of status code, so a server that reports the
+    // outcome with a non-2xx still resolves the page.
+    failures = r.ok ? 0 : failures + 1;
+  } catch(e) {
+    // Server unreachable — TD quit or the port closed with the page open.
+    failures++;
+  }
+  if (failures >= MAX_FAILURES) { showResult('expired'); return; }
+  setTimeout(poll, 1000);
+}
+</script>
+</body>
+</html>

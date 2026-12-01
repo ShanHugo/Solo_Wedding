@@ -1,0 +1,9 @@
+TOP:feedback
+tile 175 0 130 90
+flags =  viewer 1 parlanguage 0
+inputs
+{
+0 	grid_clear
+}
+color 0.4 0.55 0.4 
+end

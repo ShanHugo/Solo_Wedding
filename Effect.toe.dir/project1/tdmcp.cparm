@@ -1,0 +1,84 @@
+?
+pages 6 MCP Skills Tune Docs Storage About
+772804867 Active "Active " 1 1 0 0 1 1 1 2 0 "" "" MCP 0
+-1374678782 Port Port 1 1 0 0 1 1 1 2 13316 "" "" MCP 1
+772804867 Usehttps "Use HTTPS" 1 1 0 0 1 1 1 2 0 "" "" MCP 4
+-1374678781 Followactive "Follow Active" 1 1 0 0 1 1 1 2 1 "" "" Tune 8
+-1374678781 Animatenodes "Highlight Nodes" 1 1 0 0 1 1 1 2 1 "" "" Tune 10
+772935937 Followtime "Follow Time (s)" 1 3 0 0 1 5 1 2 1 "" "" Tune 9 me.par.Followactive
+772935937 Colortime "Color Time (s)" 1 3 0 0 1 10 1 2 2 "" "" Tune 11 me.par.Animatenodes
+772935937 Colordelay "Color Delay (s)" 1 3 0 0 1 5 1 2 0.4 "" "" Tune 12 me.par.Animatenodes
+772804867 Yolomode "Auto-accept deletion" 1 1 0 0 1 1 1 2 1 "" "" MCP 7
+-1374416637 Inlineimages "Inline Images (base64)" 1 1 0 0 1 1 1 2 0 "" "" Tune 4 1 "Send view_operator captures inline, as images, to every client.
+
+Off: Claude Desktop Cowork sessions still get images inline; Claude Code and other clients get the path of the saved PNG, which costs fewer tokens. Turn on for another agent that cannot open local files."
+773198084 Imagecachepath "Image Cache Path" 1 1 0 0 1 1 1 2 0 "" "" Tune 5 "not me.par.Inlineimages" 1 "Folder for view_operator captures when Inline Images is off. Blank: the TDMCP state folder, cache/<port>, cleared when the server starts. A relative path is beside the project; an absolute path is used as given."
+-1374678781 Auth "Ask for authentication" 1 1 0 0 1 1 1 2 0 "" "" MCP 6
+772804867 Ratelimit Enable 1 1 0 0 1 1 1 2 1 "" "" Tune 1
+772804865 Slowthreshold "Slow Threshold (s)" 1 3 1 1 3 30 10 2 5 "" "" Tune 2
+772804865 Cooldown "Cooldown (s)" 1 3 0.1 0.1 3 10 5 2 1 "" "" Tune 3
+-1374678773 Systempromptdat "System prompt DAT" 1 1 0 0 1 1 1 2 0 ./system_prompt "" Skills 0
+772804868 Version Version 1 1 0 0 1 1 1 2 0 "" "" About 3
+772804868 Toxsavebuild ".tox Save Build" 1 1 0 0 1 1 1 2 0 "" "" About 4
+772804885 Ratelimiting "Rate limiting" 1 1 0 0 1 1 1 2 0 "" "" Tune 0
+773067013 Help Help 1 1 0 0 1 1 1 2 0 "" "" About 0 1 "Open the TDMCP home page on GitHub."
+772804881 Certsdir "Certs Folder" 1 1 0 0 1 1 1 2 0 "" "" MCP 5
+-1374678763 Agentskills "Agent Skills" 1 1 0 0 1 1 1 2 0 "" "" Skills 1
+772804869 Uninstallagentskills "Uninstall Skills" 1 1 0 0 1 1 1 2 0 "" "" Skills 9
+772804879 Addressscope "Server Address Scope" 1 1 0 0 1 1 1 2 0 localhost "" MCP 4097 2 localhost "Localhost only (127.0.0.1)" all "All interfaces (LAN/remote)" 3
+772804885 Documentation Documentation 1 1 0 0 1 1 1 2 0 "" "" Docs 9
+772804879 Docssource "Docs Source" 1 1 0 0 1 1 1 2 0 auto "" Docs 4097 3 auto "Auto (local if installed)" web "Web (docs.derivative.ca)" local "Local only" 10
+772804881 Docspath "Local Docs Path" 1 1 0 0 1 1 1 2 0 "" "" Docs 11
+772804868 Docsstatus Status 1 1 0 0 1 1 1 2 0 "" "" Docs 12
+772804881 Skillssource "Skills Source (blank = latest release)" 1 1 0 0 1 1 1 2 0 "" "" Skills 2
+772804867 Requestlog "Request Log" 1 1 0 0 1 1 1 2 0 "" "" Tune 6
+772804875 Hostsoverride "Host Override DAT" 1 1 0 0 1 1 1 2 0 "" "" Skills 6
+772804868 Skillsversion "Skills Version (blank = latest)" 1 1 0 0 1 1 1 2 0 "" "" Skills 4
+772804868 Skillsrepo "Skills Repo or Archive URL" 1 1 0 0 1 1 1 2 0 "" "" Skills 3
+772804879 Skillsscope "Uninstall Scope" 1 1 0 0 1 1 1 2 0 current "" Skills 4097 4 current "Current selection only (MCP page)" project ﻿"All agents — this project" user ﻿"All agents — global" everywhere ﻿"All agents — everywhere" 8
+-1374678769 Installfor "Install For" 1 1 0 0 1 1 1 2 0 claude "" MCP 4097 7 claude "Claude Code" claude-desktop "Claude Desktop (Code tab)" codex Codex agy "Antigravity CLI" cursor Cursor opencode OpenCode opencode2 "OpenCode v2 (beta)" 8
+772804879 Installscope "Install Scope" 1 1 0 0 1 1 1 2 0 local "" MCP 4097 3 user ﻿"User — global" project ﻿"Project — this folder" local ﻿"Local — this folder, private to you (connection only)" 9
+773067012 Addmcp "Add MCP" 1 1 0 0 1 1 1 2 0 "" "" MCP 10 1 ﻿"Command for the selected agent and scope.
+
+Scope changes this command for: claude. Other clients register globally, so their command is the same at either scope — Install Scope still decides where their skills go."
+772804868 Removemcp "Remove MCP" 1 1 0 0 1 1 1 2 0 "" "" MCP 11
+-1374416636 Skillsoverview "Installed Locations" 1 1 0 0 1 1 1 2 0 "" "" Skills 7 1 "Read-only. No destination in the registry currently holds skills, so there is nothing for Uninstall to remove."
+773067013 Installagentskills "Install Skills" 1 1 0 0 1 1 1 2 0 "" "" MCP 12 1 "Install skills for the agent and scope selected above (Install For / Install Scope).
+
+Source: the Skills Source path when it resolves to a checkout, otherwise the latest published release."
+773067012 Agentskillsstatus "Skills Status" 1 1 0 0 1 1 1 2 0 "Not installed" "" MCP 13 1 ﻿"Skill install status.
+
+Installs to:
+claude: E:\\School\\鄭老師\\TouchDesigner\\TouchDesigner_ASoloPerformance\\.claude\\skills"
+772804885 Following "Node following" 1 1 0 0 1 1 1 2 0 "" "" Tune 7
+773067012 Servername "Server Name" 1 1 0 0 1 1 1 2 0 touchdesigner "" MCP 2 1 ﻿"The name clients register this server under. Change it only when you run two TouchDesigner instances at once — a second instance needs its own name (e.g. touchdesigner-agent), or a client resolves one entry and the other instance is shadowed.
+
+Add MCP and Remove MCP follow this name."
+-1374416635 Update Update 1 1 0 0 1 1 1 2 0 "" "" About 1 1 "Check GitHub for a newer TDMCP release. If there is one, asks before replacing this component; your settings are kept and the server restarts."
+773067012 Updatestatus "Update Status" 1 1 0 0 1 1 1 2 0 "" "" About 2 1 "Result of the last Update check."
+773067012 Storagefolder "State Folder" 1 1 0 0 1 1 1 2 0 "" "" Storage 0 1 "Everything TDMCP writes on this machine lives here, beside TouchDesigner's own preferences folder. Delete it to reset TDMCP."
+773067013 Openstoragefolder "Open Folder" 1 1 0 0 1 1 1 2 0 "" "" Storage 1 1 "Reveal the state folder in Explorer or Finder."
+-1374416636 Registrationsfile Registrations 1 1 0 0 1 1 1 2 0 "" "" Storage 2 1 "OAuth client registrations for this port: public client ids and names, no secrets. Beside it, oauth_tokens_<port>.json holds their live access tokens for 24 hours. Shared by every project served on this port."
+773067013 Clearregistrations "Clear Registrations" 1 1 0 0 1 1 1 2 0 "" "" Storage 5 1 "End every session on this port AND forget every registered client.
+
+Removes: access tokens, unused sign-in codes, which clients you allowed, and the registrations (oauth_clients_<port>.json and oauth_tokens_<port>.json).
+
+Each client must register again, sign in, and be allowed again. The Claude Desktop bridge stays refused (unknown_client_id) until you delete ~/.mcp-auth and turn the extension off and on.
+
+To cut off access without that, use Revoke Access."
+-1374416636 Logsfolder Logs 1 1 0 0 1 1 1 2 0 "" "" Storage 6 1 "Per-port event logs (tdmcp_<port>.log, one rotated .1). Authentication and session events, no tool payloads, no secrets."
+773067013 Clearlogs "Clear Logs" 1 1 0 0 1 1 1 2 0 "" "" Storage 7 1 "Remove every log file in the logs folder, all ports."
+-1374416636 Cachefolder "Capture Cache" 1 1 0 0 1 1 1 2 0 "" "" Storage 8 1 "view_operator captures for this port when Inline Images is off. Cleared automatically when the server starts."
+773067013 Clearcache "Clear Cache" 1 1 0 0 1 1 1 2 0 "" "" Storage 9 1 "Remove this port's cached captures now."
+-1374416636 Storagestatus Status 1 1 0 0 1 1 1 2 0 "" "" Storage 10 1 "Result of the last Storage action."
+773067025 Projectroot "Project Root (blank = git root)" 1 1 0 0 1 1 1 2 0 "" "" Skills 5 1 "Where project- and local-scope skills go: the folder your agent starts in. Blank finds the nearest folder above the .toe that holds .git, else the .toe folder. A relative path resolves against the .toe folder."
+773067013 Revokeaccess "Revoke Access" 1 1 0 0 1 1 1 2 0 "" "" Storage 4 1 "End every session on this port, but keep the clients registered.
+
+Removes: access tokens (oauth_tokens_<port>.json), unused sign-in codes, and which clients you allowed.
+Keeps: client registrations (oauth_clients_<port>.json).
+
+Each client signs in again on its next request, under the same client id, and the consent panel asks you again. The Claude Desktop bridge needs nothing done.
+
+Use this to cut off access. Clear Registrations also forgets the clients."
+773067012 Connectedclients "Connected Clients" 1 1 0 0 1 1 1 2 0 "" "" Storage 3 1 "Read-only. Clients that sent a request in the last 10 minutes, most recent first, with the name and version they report when they connect. With Ask for authentication on, each registered client counts once; with it off, clients are told apart by their User-Agent. A Claude Desktop bundle shows as \"via TDMCP.mcpb <version>\". Several clients can drive one TouchDesigner at once and can overwrite each other's work. Revoke Access below ends all of their sessions."
+?

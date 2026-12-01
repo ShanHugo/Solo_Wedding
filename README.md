@@ -9,7 +9,7 @@
 
 ## 環境
 
-- **TouchDesigner 2025.32460**（非商業版）
+- **TouchDesigner 2025.33230 以上**（非商業版；TDMCP 需要這個版本，原本是在 2025.32460 上做的）
 - MediaPipe 模型已包含在 `models/`（手部、姿勢、人像分割）
 - 字型 `fonts/NotoSerifTC-VF.ttf` 已包含
 - **NVIDIA Video Effects SDK**（必裝，見下）與一張 RTX 顯示卡
@@ -139,6 +139,19 @@ rm -rf Effect.toe.dir scripts
    仍指向舊的暫存 log，不影響演出。）
 6. **`pressState1` 在「沒有手但正在等待按壓」時整個 cook 失敗**
    （`cannot access local variable 'y'`）。手不在畫面中就不再把 `y` 寫進歷史。
+
+## AI 協作（TDMCP）
+
+`/project1/tdmcp` 是 Derivative 官方的 MCP server（[TDMCP](https://github.com/TouchDesigner/TDMCP) 1.1.58），
+讓 Claude 等 AI agent 直接檢視和修改這個專案。預設只接受本機連線、port 13316、需要驗證：
+第一次連線時 TD 會跳出同意面板，按 Allow 才會開放控制。
+
+- Claude Desktop / Claude Code：安裝 release 裡的 `derivative_tdmcp.plugin`（連線與 skills 都在裡面），
+  不要再另外 `claude mcp add`，否則工具會重複出現。
+- 它的 `execute_code` 可以在 TD 裡執行任意 Python，連線權限等同一個 shell。
+- `/project1/mcp_webserver_base` 是舊的社群版 MCP（8beeeaaat/touchdesigner-mcp），確認 TDMCP 可用後即可刪除。
+- `tools/export_scripts.py` 解析不了 TDMCP 內兩個較大的 DAT（`mcp_server_ext`、`menu_values`），
+  會列為 UNRESOLVED；那是 TDMCP 本身的程式，不影響本專案。
 
 ## 操作面板
 

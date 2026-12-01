@@ -1,0 +1,32 @@
+?
+pageindex 0 3
+pixeldat 0 glsl2_pixel
+vec0name 0 uRole
+vec0valuex 0 1
+vec0valuey 0 0
+vec0valuez 0 0
+vec0valuew 0 0
+x 0 360
+y 17 0 op('glsl1').par.y
+w 0 253
+h 0 54
+vec1name 0 uHover
+vec1valuex 0 0
+vec1valuey 0 0
+vec1valuez 0 0
+vec1valuew 0 0
+vec2name 0 uPress
+vec2valuex 0 0
+vec2valuey 0 0
+vec2valuez 0 0
+vec2valuew 0 0
+ext1object 0 ""
+ext1name 0 ""
+ext1promote 0 off
+ext2object 0 ""
+ext2name 0 ""
+ext2promote 0 off
+ext3object 0 ""
+ext3name 0 ""
+ext3promote 0 off
+?

@@ -1,0 +1,36 @@
+?
+pageindex 0 3
+ext0object 0 op('./mcp_server_ext').module.MCPServerExt(me)
+ext0promote 0 on
+parentshortcut 0 TDMCP
+opviewer 0 ./logo
+enableexternaltox 0 off
+reloadcustom 0 off
+reloadbuiltin 0 off
+savebackup 0 off
+Active 67108928 on
+Auth 67108928 on
+Version 67109184 1.1.58
+Toxsavebuild 67109184 2025.33230
+Docsstatus 67109184 ﻿"❌ local docs not installed → web"
+Addmcp 67109184 "claude mcp add --transport http --scope local touchdesigner http://127.0.0.1:13316/mcp"
+Removemcp 67109184 "claude mcp remove touchdesigner"
+Skillsoverview 67109184 "No skills installed in any of 6 known destinations"
+Agentskillsstatus 67109184 ﻿"Not installed — in E:\\School\\鄭老師\\TouchDesigner\\TouchDesigner_ASoloPerformance"
+Updatestatus 67109184 ""
+Storagefolder 67109184 C:/Users/hugo/AppData/Local/Derivative/TDMCP
+Registrationsfile 67109184 C:/Users/hugo/AppData/Local/Derivative/TDMCP/oauth_clients_13316.json
+Logsfolder 67109184 C:/Users/hugo/AppData/Local/Derivative/TDMCP/logs
+Cachefolder 67109184 C:/Users/hugo/AppData/Local/Derivative/TDMCP/cache/13316
+Storagestatus 67109184 ""
+Connectedclients 67109184 "None in the last 10 min"
+ext1object 0 ""
+ext1name 0 ""
+ext1promote 0 off
+ext2object 0 ""
+ext2name 0 ""
+ext2promote 0 off
+ext3object 0 ""
+ext3name 0 ""
+ext3promote 0 off
+?

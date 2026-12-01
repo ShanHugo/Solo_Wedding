@@ -1,0 +1,6 @@
+DAT:parexec
+tile 600 0 130 90
+flags =  viewer 1 parlanguage 0
+color 0.668981 0.669708 0.670558 
+view -1 8 0 1 1 1 0 0 0 0 1 1 0
+end
