@@ -1,5 +1,5 @@
 TOP:constant
-tile 525 -1330 130 90
+tile 525 -585 130 90
 flags =  parlanguage 0
 color 0.67 0.67 0.67 
 end

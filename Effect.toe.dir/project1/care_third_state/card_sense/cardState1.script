@@ -3,7 +3,7 @@
    rate = 60
    start = 0
    tracklength = 1
-   tracks = 4
+   tracks = 11
    {
       name = carrying
       data_rle = 0 
@@ -14,11 +14,39 @@
    }
    {
       name = card_x
-      data_rle = 0.46222 
+      data_rle = 0.565196 
    }
    {
       name = card_y
-      data_rle = 0.156515 
+      data_rle = 0.107084 
+   }
+   {
+      name = picked
+      data_rle = 2 
+   }
+   {
+      name = hover
+      data_rle = 0 
+   }
+   {
+      name = pick_fade
+      data_rle = 1 
+   }
+   {
+      name = hover1
+      data_rle = 0 
+   }
+   {
+      name = hover2
+      data_rle = 0 
+   }
+   {
+      name = hover3
+      data_rle = 0 
+   }
+   {
+      name = hover4
+      data_rle = 0 
    }
 
 }

@@ -232,9 +232,9 @@ def onCook(scriptOp):
 	if weary > 0.0 and not burst_held and mode in ('gesture', 'both'):
 		_state['relief'] = max(0.0, min(1.0, _state['relief'] + press_depth * scriptOp.par.Reliefrate.eval() * dt))
 
-	# The visitor is watching Unity, so the press-down that clears the clouds may
-	# never reach TD's camera. The last line of Act 2 releases it anyway, so the
-	# audience always sees the clouds disperse before the act ends.
+	# The press-down that clears the clouds may never register on the camera.
+	# The last line of Act 2 releases it anyway, so the clouds always disperse
+	# before the act ends.
 	if weary > 0.0 and not burst_held and mode in ('line', 'both'):
 		lt = op(LINETRACK_PATH)
 		act_ch = lt['td_act'] if lt is not None else None

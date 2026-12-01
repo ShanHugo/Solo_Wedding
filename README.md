@@ -1,11 +1,12 @@
 # 一人份的婚禮 — TouchDesigner 視覺端
 
-三幕式互動裝置的 TouchDesigner 專案。體驗者的動作由 Unity 端以攝影機追蹤並判定，
-透過 OSC 告訴 TD 現在走到哪一幕哪一句，TD 負責所有投影畫面與背景音樂。
+三幕式互動裝置的 TouchDesigner 專案，期末版本**只用 TD**：攝影機追蹤、手勢判定、
+三幕時間軸、投影畫面與背景音樂都在 TD 裡完成，畫面直接給體驗者看。
+（原本搭配的 Unity 端與 OSC 介面已移除，舊版見 git 歷史 `9479395`。）
 
 - 第一幕：誓詞 — 教堂十字光、燭火、心電圖
 - 第二幕：照顧 — 餵食累積暖度，「我真的受不了了！」整片轉紅並爬滿裂痕，最後一句化開
-- 第三幕：和解 — 體驗者抽牌決定燭火顏色，自我擁抱觸發金繕
+- 第三幕：和解 — 體驗者用手從四張牌中捏取一張，牌決定燭火顏色，自我擁抱觸發金繕
 
 ## 環境
 
@@ -58,37 +59,41 @@ MediaPipe（`bodySegment1` 只在這個開關為真時提早 return，關掉就�
 > 測完就沒有採用，**最終專案裡沒有它**，所以 AR SDK 不需要安裝。
 
 
-## 與 Unity 端的 OSC 介面
+## 操作流程
 
-Unity 專案：<https://github.com/ciel0412/OneManShow_Project>
+1. 開啟 `Effect.toe`，畫面停在**待機**（呼吸的十字光，BGM 降成背景音量）。
+2. 體驗者就位後，在 `scene_director` 的 **Show** 分頁按 **「開始（第一幕）」**：
+   解除所有排練鎖定、清空各幕狀態，從第一幕第一句開始跑。
+3. 三幕依時間自動前進（`sceneTimer1`；第一、二幕各 150 秒，第三幕不限時），
+   字幕依 `lineTrack1` 的 LineSchedule 切換。
+4. 體驗結束後按 **「回待機」**，等下一位。
 
-TD 在 **port 7000** 接收（`scene_director/oscInFromUnity1`）。Unity 送到 `outIP:7000`。
+狀態存在 `scene_director` storage 的 `in_session`；`ManualControl` 分頁的
+`Manualstandby` 可以強制待機開/關。
 
-| 位址 | 內容 |
+### 第三幕抽牌
+
+第一句「請跟著直覺抽一張牌」時，桌面上方排著四張牌（只有圖、沒有字）：
+
+| 牌 | 圖 |
 |---|---|
-| `/SceneID` | **實際送的是「第幾句」** |
-| `/ScriptLine` | **實際送的是「第幾幕」** |
-| `/SceneBK` | 背景代碼，目前固定 1 |
-| `/FeedCount` | 第二幕餵食的累積次數 |
-| `/CardID` | 抽到的卡，0=還沒抽、1=A 缺角的圓、2=B 海邊的夕陽、3=C 暗處的一束光、4=D 夜空 |
-| `/Alive` | 每幀 +1 的心跳，用來分辨「Unity 當掉」與「值沒變」 |
+| A 缺角的圓 | 缺了一角的圓 |
+| B 海邊的夕陽 | 海平面上的半個太陽與倒影 |
+| C 暗處的一束光 | 落進黑暗的一道光 |
+| D 夜空 | 新月與閃爍的星 |
 
-> **前兩個位址是對調的。** 這是 Unity 端既有的行為，雙方講好**由 TD 配合**，
-> 所以 `oscSync1` 的 `Actchannel` 設成 `ScriptLine`、`Linechannel` 設成 `SceneID`。
-> 看起來很怪，但是刻意的 —— 不要「修正」它，除非 Unity 端也同步改。
-
-幕/句都是 1 起算。**Unity 不在劇目中時兩個都送 0**，TD 收到 act 0 就進待機畫面；
-`000 → 111` 這個邊緣會讓 TD 的時間軸重頭開始，也就是「下一位體驗者」的循環。
-
-`unity_live` 單獨使用並不可靠（沒收到 `/Alive` 時它會退化成「有沒有 cook」的猜測，
-任何 cook 都會讓它變真）。判斷連線請一律同時看 `unity_connected`。
+手移到牌上，那張牌會亮起；**在牌上開始捏取**（拇指食指）就拿起那張，其他三張淡出，
+放進桌上的牌槽後鎖定、飛進胸口、點燃燭火，燭火顏色依抽到的牌（`cardPalette1`）。
+在別處捏取不會拿起任何牌。牌的位置、大小在 `card_sense/cardState1` 的 **Deck** 參數頁，
+畫面由 `card_visual/cardDeck1`（GLSL）繪製。若體驗者一直沒抽，第二句開始 3 秒後牌槽仍會依台詞鎖定
+（`cardLockState1` 的 `Lockmode`），燭火維持預設的暖色。排練時可用 `Manualcard` 直接指定。
 
 ## 目錄
 
 | | |
 |---|---|
 | `Effect.toe` | **本體，唯一的真實來源**，用 TouchDesigner 開這個 |
-| `scripts/` | 由 `Effect.toe` 自動產生的可讀原始碼（46 個 Python、26 個 GLSL、5 個表格） |
+| `scripts/` | 由 `Effect.toe` 自動產生的可讀原始碼（Python、GLSL、表格） |
 | `Effect.toe.dir/` | `toeexpand` 的完整展開，含每一個參數值 |
 | `tools/export_scripts.py` | 產生 `scripts/` 的工具 |
 | `audio/` | 三幕的 BGM（MP3 原檔 + 無縫循環 WAV） |
@@ -111,14 +116,10 @@ rm -rf Effect.toe.dir scripts
   `full_run_master.mp4`（65 MB，含 BGM）。另外兩個 `.mov` 是中間產物，
   其中 `full_run_take1_oldburst.mov` 的第二幕是修正前的錯誤行為。**存在雲端。**
 - **`package/`** — `audio/` 的重複複本加一個測試用 zip。
-- **Unity 端的中文字型（262 MB）** — `Assets/Art Asset/fonts/NatoSansTC/`。
-  她的場景有引用這些 GUID，但檔案**從來沒有被 commit 過**（單檔 136 MB，
-  超過 GitHub 的 100 MB 上限）。**換機器時必須用隨身碟手動複製**，
-  否則中文字幕會是空的。
 
 ## 已知問題
 
-目前沒有未解決的已知問題。下面是 2026-11-03 修掉的項目，留著當紀錄：
+目前沒有未解決的已知問題。下面是 2026-11-03 修掉的項目，留著當紀錄（第 1、3 項描述的是還有 Unity 時的情況）：
 
 1. **第三幕的句長太短（`lineTrack1`）。** 原本 `Act3line2start` / `Act3line3start`
    是沒調過的 10 / 20 秒，而 Unity 的第三幕兩句實測約 18 和 23 秒，TD 會跑到前面再被
@@ -135,8 +136,7 @@ rm -rf Effect.toe.dir scripts
    它仍然不會自動清除，但現在看得出是什麼時候寫進去的。
 5. **模型與套件路徑寫死在原本那台機器**（`C:/Users/Student/...`），README 說的
    「全部是相對路徑」其實不成立。已改成 `project.folder + '/models/...'` 與
-   `site.getusersitepackages()`。（`scene_director/unityWatch1` 是手動執行的除錯工具，
-   仍指向舊的暫存 log，不影響演出。）
+   `site.getusersitepackages()`。
 6. **`pressState1` 在「沒有手但正在等待按壓」時整個 cook 失敗**
    （`cannot access local variable 'y'`）。手不在畫面中就不再把 `y` 寫進歷史。
 
@@ -154,9 +154,9 @@ rm -rf Effect.toe.dir scripts
 
 ## 操作面板
 
-`scene_director` 的 **ManualControl** 分頁可以不接 Unity 單獨排練：
+`scene_director` 的 **ManualControl** 分頁可以單獨排練：
 手動選幕/選句、加餵食、強制裂開與釋放、鎖卡與選卡、觸發擁抱、BGM 靜音與總音量，
 以及 `Resetall`。手動選幕和 `Resetall` 都會把該幕的時間規歸零。
 
-**Show** 分頁有「開啟預覽視窗」「關閉預覽視窗」兩個按鈕，直接開關 `preview_window_large`
+**Show** 分頁有「開始（第一幕）」「回待機」（見操作流程），以及「開啟預覽視窗」「關閉預覽視窗」兩個按鈕，直接開關 `preview_window_large`
 （`masterOut1` 的 1280×720 獨立視窗，標題 Ceremony Output），不用進到 `scene_director` 裡面。

@@ -1,0 +1,37 @@
+?
+pixeldat 0 cardDeck1_pixel
+computedat 0 cardDeck1_compute
+vec0name 0 uDeck
+vec0valuex 17 0.5 op('/project1/care_third_state/card_sense/cardState1').par.Deckcentery
+vec0valuey 17 0 op('/project1/care_third_state/card_sense/cardState1').par.Deckspacing
+vec0valuez 17 0 op('/project1/care_third_state/card_sense/cardState1').par.Cardwidth
+vec0valuew 17 0 op('/project1/care_third_state/card_sense/cardState1').par.Cardheight
+outputresolution 0 custom
+resolutionw 0 1280
+resolutionh 0 720
+vec1name 0 uPick
+vec1valuex 17 1 op('/project1/care_third_state/card_sense/cardState1')['picked']
+vec1valuey 17 1 op('/project1/care_third_state/card_sense/cardState1')['pick_fade']
+vec1valuez 17 1 op('/project1/care_third_state/card_sense/cardLockState1')['lock_progress']
+vec1valuew 17 1 op('/project1/care_third_state/card_sense/act3PhaseState1')['table_visible']
+vec2name 0 uHover
+vec2valuex 17 1 op('/project1/care_third_state/card_sense/cardState1')['hover1']
+vec2valuey 17 1 op('/project1/care_third_state/card_sense/cardState1')['hover2']
+vec2valuez 17 1 op('/project1/care_third_state/card_sense/cardState1')['hover3']
+vec2valuew 17 1 op('/project1/care_third_state/card_sense/cardState1')['hover4']
+vec3name 0 uCard
+vec3valuex 17 1 op('/project1/care_third_state/card_sense/cardState1')['card_x']
+vec3valuey 17 1 op('/project1/care_third_state/card_sense/cardState1')['card_y']
+vec3valuez 17 1 op('/project1/care_third_state/card_sense/cardLockState1')['slot_x']
+vec3valuew 17 1 op('/project1/care_third_state/card_sense/cardLockState1')['slot_y']
+vec4name 0 uState
+vec4valuex 17 1 op('/project1/care_third_state/card_sense/act3PhaseState1')['moved']
+vec4valuey 17 1 "max(op('/project1/care_third_state/card_sense/cardState1')['carrying'], op('/project1/care_third_state/card_sense/cardState1')['placed'])"
+vec4valuez 17 1 0
+vec4valuew 17 1 0
+vec5name 0 uTime
+vec5valuex 17 1 "absTime.seconds % 600"
+vec5valuey 17 1 0
+vec5valuez 17 1 0
+vec5valuew 17 1 0
+?

@@ -6,11 +6,11 @@
    tracks = 2
    {
       name = standby
-      data_rle = 0 
+      data_rle = 1 
    }
    {
       name = fade
-      data_rle = 0 
+      data_rle = 1 
    }
 
 }

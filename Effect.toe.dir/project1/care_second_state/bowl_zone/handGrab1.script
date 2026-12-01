@@ -10,15 +10,15 @@
    }
    {
       name = hand_x
-      data_rle = 0.532579 
+      data_rle = 0.565196 
    }
    {
       name = hand_y
-      data_rle = 0.285035 
+      data_rle = 0.107084 
    }
    {
       name = pinch_distance
-      data_rle = 0.888066 
+      data_rle = 0.173193 
    }
    {
       name = grab_value

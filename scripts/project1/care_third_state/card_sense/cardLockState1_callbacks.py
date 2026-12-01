@@ -98,10 +98,9 @@ def onCook(scriptOp):
 		_state['line_started_at'] = None
 	_state['was_active'] = active
 
-	# The visitor is looking at Unity, not at this screen, so the card beat cannot
-	# depend on a pinch gesture landing in front of TD's camera: by default the
-	# card locks on its line of the Act 3 narration. The gesture still works when
-	# Lockmode is gesture/both.
+	# The card beat cannot depend on the pinch alone - the camera may miss it, or
+	# the visitor may never pick a card - so with Lockmode line/both the card also
+	# locks on its line of the Act 3 narration.
 	mode = str(scriptOp.par.Lockmode.eval()) if hasattr(scriptOp.par, 'Lockmode') else 'gesture'
 	if active and not _state['locked'] and mode in ('line', 'both'):
 		lt = op(LINETRACK_PATH)

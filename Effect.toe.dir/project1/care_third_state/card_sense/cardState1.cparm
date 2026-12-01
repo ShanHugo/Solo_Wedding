@@ -1,0 +1,9 @@
+?
+pages 1 Deck
+772804865 Deckcentery "Card Row Centre Y (fraction, 1 = top)" 1 1 0 0.4 1 1 0.95 2 0.76 "" "" Deck 0
+772804865 Deckspacing "Card Spacing (fraction of width)" 1 1 0 0.05 1 1 0.25 2 0.15 "" "" Deck 1
+772804865 Cardwidth "Card Width (screen-height units)" 1 1 0 0.05 1 1 0.4 2 0.196 "" "" Deck 2
+772804865 Cardheight "Card Height (screen-height units)" 1 1 0 0.05 1 1 0.6 2 0.338 "" "" Deck 3
+772804865 Pickmargin "Pick Area Scale (1 = card outline)" 1 1 0 1 1 1 2 2 1.25 "" "" Deck 4
+772804865 Pickfadeseconds "Other Cards Fade Out (s)" 1 1 0 0 1 1 3 2 0.8 "" "" Deck 5
+?

@@ -3,7 +3,7 @@ sizex 0 0.11
 sizey 0 0.19
 centerx 0 0
 centery 0 -0.18
-fillalpha 17 0 "(0.65 * op('/project1/care_third_state/card_sense/cardLockState1')['lock_progress']) * op('/project1/care_third_state/card_sense/act3PhaseState1')['table_visible']"
+fillalpha 17 0 "(0.22 * op('/project1/care_third_state/card_sense/cardLockState1')['lock_progress']) * op('/project1/care_third_state/card_sense/act3PhaseState1')['table_visible']"
 borderr 0 1
 borderg 0 0.78
 borderb 0 0.4

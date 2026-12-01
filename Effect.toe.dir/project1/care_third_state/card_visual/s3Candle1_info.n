@@ -1,5 +1,5 @@
 DAT:info
-tile 0 -400 130 90
+tile 0 -1200 130 90
 flags =  viewer 1 parlanguage 0
 color 0.67 0.67 0.67 
 dock s3Candle1

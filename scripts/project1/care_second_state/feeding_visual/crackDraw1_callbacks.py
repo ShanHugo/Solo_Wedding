@@ -51,8 +51,8 @@ MAX_SEGMENTS = 500        # cap total complexity across a long session
 WEARY_PATH = '/project1/care_second_state/feeding_state/wearinessState1'
 FEED_PATH = '/project1/care_second_state/feeding_state/feedingState1'
 # Growth follows the feed COUNT, one step per feed, catching up if the count
-# jumps (e.g. Unity reports a feed TD's camera missed, or OSC packets were
-# lost). It used to fire on the rising edge of 'recoil', which collapsed a
+# jumps (e.g. a rehearsal Feedplus, or several feeds read in one frame).
+# It used to fire on the rising edge of 'recoil', which collapsed a
 # jump of 2+ into a single step. Read from storage, not the channel -
 # feedingState1 is in a cook loop with wearinessState1 (see that node).
 HEAL_AFTER_HITS = 3        # only once the crack has spread this many times does
@@ -362,9 +362,8 @@ def onCook(scriptOp):
 			escalate = float(op(RECOIL_PATH).par.callbacks.eval().module.ESCALATE_FEEDS)
 		except Exception:
 			escalate = 3.0
-		# The crack belongs to the OUTBURST, not to the feeding itself. Unity's
-		# feeding level counts to 3 while Feedstoburst is 4, so feeding alone never
-		# starts it: the crack arrives with 「我真的受不了了！」, together with the red
+		# The crack belongs to the OUTBURST, not to the feeding itself, so it is
+		# meant to start with the line rather than the feeds: the crack arrives with 「我真的受不了了！」, together with the red
 		# flood, and grows straight to the extent a full feed count would have given.
 		# Lowering Feedstoburst back to 3 restores the old feed-driven behaviour.
 		burst = fs is not None and fs.fetch('burst_pub', 0.0) > 0.5

@@ -10,51 +10,51 @@
    }
    {
       name = chest_x
-      data_rle = 0.439306 
+      data_rle = 0.589362 
    }
    {
       name = chest_y
-      data_rle = -0.128584 
+      data_rle = -0.0527849 
    }
    {
       name = wrist_mid_x
-      data_rle = 0.373724 
+      data_rle = 0.519417 
    }
    {
       name = wrist_mid_y
-      data_rle = -0.342824 
+      data_rle = -0.373396 
    }
    {
       name = body_scale
-      data_rle = 0.330574 
+      data_rle = 0.268948 
    }
    {
       name = wrist_rel_y
-      data_rle = -0.648086 
+      data_rle = -1.1921 
    }
    {
       name = wrist_rel_x
-      data_rle = -0.198387 
+      data_rle = -0.260069 
    }
    {
       name = shoulder_tilt
-      data_rle = -0.241551 
+      data_rle = -0.122628 
    }
    {
       name = head_rel_y
-      data_rle = 1.1521 
+      data_rle = 1.31815 
    }
    {
       name = head_rel_x
-      data_rle = -0.0868484 
+      data_rle = -0.214752 
    }
    {
       name = chest_rel_x
-      data_rle = 1.32892 
+      data_rle = 2.19136 
    }
    {
       name = chest_rel_y
-      data_rle = -0.388971 
+      data_rle = -0.196264 
    }
    {
       name = wrists_joined
@@ -66,19 +66,19 @@
    }
    {
       name = debug_lw_ratio
-      data_rle = 0.633467 
+      data_rle = 1.25256 
    }
    {
       name = debug_rw_ratio
-      data_rle = 1.80294 
+      data_rle = 2.45616 
    }
    {
       name = debug_lw_conf
-      data_rle = 0.0128209 
+      data_rle = 0.0138575 
    }
    {
       name = debug_rw_conf
-      data_rle = 0.00863632 
+      data_rle = 0.0152892 
    }
    {
       name = eyes_found

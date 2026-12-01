@@ -1,5 +1,5 @@
 TOP:math
-tile 875 -1065 130 90
+tile 875 -620 130 90
 flags =  parlanguage 0
 inputs
 {

@@ -87,7 +87,7 @@ def _reset_all():
 	# branch never rewrites feed_count_pub - the very value wearinessState1 reads to
 	# decide it is weary. Clearing the count alone therefore deadlocked the two: the
 	# channel read 0 while the storage still read 5, so the clouds never lifted and
-	# Unity's live count could not take over. Routing both nodes through their own
+	# feeding could not start again. Routing both nodes through their own
 	# act-entry branch is the only path that clears every latch, so do that first.
 	for _p in (FEED, WEARY):
 		_m = _mod(_p)

@@ -6,7 +6,7 @@ centery 17 0 "((op('/project1/care_third_state/card_visual/selectCardState1')['c
 fillcolorr 0 0.95
 fillcolorg 0 0.88
 fillcolorb 0 0.68
-fillalpha 17 0.85 "(0.85 * max(op('/project1/care_third_state/card_visual/selectCardState1')['carrying'], op('/project1/care_third_state/card_visual/selectCardState1')['placed']) * (1.0 - op('/project1/care_third_state/card_visual/embraceProgress1')['embraced'])) * op('/project1/care_third_state/card_sense/act3PhaseState1')['card_alpha']"
+fillalpha 17 0.85 "((0.85 * max(op('/project1/care_third_state/card_visual/selectCardState1')['carrying'], op('/project1/care_third_state/card_visual/selectCardState1')['placed']) * (1.0 - op('/project1/care_third_state/card_visual/embraceProgress1')['embraced'])) * op('/project1/care_third_state/card_sense/act3PhaseState1')['card_alpha']) * (0.25 + 0.75 * op('/project1/care_third_state/card_sense/act3PhaseState1')['moved'])"
 softness 0 0.015
 outputresolution 0 custom
 resolutionw 0 1280

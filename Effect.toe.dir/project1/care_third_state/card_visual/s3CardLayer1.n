@@ -1,10 +1,10 @@
 TOP:comp
-tile 700 -1025 130 90
+tile 875 -870 130 90
 flags =  parlanguage 0
 inputs
 {
 0 	addTable1
-1 	combineCardGlow1
+1 	addDeck1
 }
 color 0.67 0.67 0.67 
 end

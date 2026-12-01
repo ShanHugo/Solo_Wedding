@@ -1,11 +1,10 @@
 """
 Script CHOP Callbacks - care_third_state/card_sense/cardBranch1
 
-Act 3 branches on which card the visitor drew. TD does not sense the choice:
-Unity owns the card table and sends the chosen card as an int OSC message
-(default address /CardID, 1-4 for cards A-D; 0 or no message = not drawn yet).
-The OSC In CHOP strips the leading slash, so it arrives as a channel named by
-the Cardchannel par.
+Act 3 branches on which card the visitor drew. The visitor picks one of the
+four cards above the table with a pinch (cardState1's 'picked', 1-4 for cards
+A-D; 0 = not picked yet). For rehearsal, scene_director's Manualcard menu
+overrides it while it is set.
 
 The ONLY thing the branch changes is the candle's colour - the four palettes
 live in the editable table cardPalette1, are crossfaded over Blendseconds, and
@@ -19,7 +18,7 @@ on Act 3 ENTRY (active and not was_active), never at timeline restart.
 Outputs:
   card_id          0-4, the card currently driving the colour (latched)
   card_target      0-4, what the selected source says right now
-  card_from_unity  1.0 while the id is coming from the OSC channel
+  card_from_hand   1.0 while the id is the visitor's pick (not the rehearsal menu)
   blend            0..1 crossfade progress away from the previous palette
   edge_r/g/b       flame outer colour  -> uColEdge
   mid_r/g/b        flame inner colour  -> uColMid
@@ -30,7 +29,7 @@ me - this DAT
 scriptOp - the OP which is cooking
 """
 
-OSC_PATH = '/project1/scene_director/oscInFromUnity1'
+CARDSTATE_PATH = '/project1/care_third_state/card_sense/cardState1'
 PALETTE_PATH = '/project1/care_third_state/card_sense/cardPalette1'
 SD_PATH = '/project1/scene_director'
 SWITCH_PATH = '/project1/scene_director/switchScene1'
@@ -41,7 +40,7 @@ ROLES = ('edge', 'mid', 'core', 'light')
 _state = {
 	'was_active': False,
 	'card': 0,
-	'from_unity': False,
+	'from_hand': False,
 	'blend_from': None,   # the palette we are crossfading away from
 	'blend_start': None,
 }
@@ -50,13 +49,10 @@ _state = {
 def onSetupParameters(scriptOp):
 	page = scriptOp.appendCustomPage('CardBranch')
 	p = page.appendMenu('Cardsource', label='Where The Card Choice Comes From')
-	p[0].menuNames = ['auto', 'unity', 'manual']
-	p[0].menuLabels = ['Unity if sending, else manual', 'Unity OSC only', 'Manual only (rehearsal)']
+	p[0].menuNames = ['auto', 'hand', 'manual']
+	p[0].menuLabels = ['Rehearsal menu if set, else the hand pick', 'Hand pick only', 'Manual only (rehearsal)']
 	p[0].default = 'auto'
 	p[0].val = 'auto'
-	p = page.appendStr('Cardchannel', label='Unity Card Channel Name')
-	p[0].default = 'CardID'
-	p[0].val = 'CardID'
 	p = page.appendFloat('Blendseconds', label='Colour Crossfade (s)')
 	p[0].default = 2.5
 	p[0].val = 2.5
@@ -77,7 +73,7 @@ def onPulse(par):
 
 def _reset():
 	_state['card'] = 0
-	_state['from_unity'] = False
+	_state['from_hand'] = False
 	_state['blend_from'] = None
 	_state['blend_start'] = None
 
@@ -107,19 +103,14 @@ def _palette(card):
 	return fallback
 
 
-def _unity_card(scriptOp):
-	"""The card id Unity is sending, or None when the channel is absent."""
-	osc = op(OSC_PATH)
-	if osc is None:
-		return None
-	name = scriptOp.par.Cardchannel.eval().strip()
-	if not name:
-		return None
-	for c in osc.chans():
-		if c.name == name:
-			v = int(round(c.eval()))
-			return v if 0 <= v <= 4 else None
-	return None
+def _hand_card():
+	"""The card the visitor picked (1-4), or 0 before a pick."""
+	cs = op(CARDSTATE_PATH)
+	ch = cs['picked'] if cs is not None else None
+	if ch is None:
+		return 0
+	v = int(round(ch.eval()))
+	return v if 0 <= v <= 4 else 0
 
 
 def _manual_card():
@@ -143,23 +134,23 @@ def onCook(scriptOp):
 	_state['was_active'] = active
 
 	src = str(scriptOp.par.Cardsource.eval())
-	unity = _unity_card(scriptOp)
+	hand = _hand_card()
 	manual = _manual_card()
-	from_unity = False
-	if src == 'unity':
-		target = unity if unity is not None else 0
-		from_unity = unity is not None and unity > 0
-	elif src == 'manual':
+	from_hand = False
+	if src == 'manual':
 		target = manual
-	else:  # auto: Unity wins while it is actually sending a drawn card
-		if unity is not None and unity > 0:
-			target = unity
-			from_unity = True
-		else:
+	elif src == 'hand':
+		target = hand
+		from_hand = hand > 0
+	else:  # auto: the rehearsal menu wins while it is set
+		if manual > 0:
 			target = manual
+		else:
+			target = hand
+			from_hand = hand > 0
 
-	# Holdcard: a drawn card stays for the rest of the act even if Unity goes
-	# quiet or the rehearsal menu is put back to none.
+	# Holdcard: a drawn card stays for the rest of the act even if the
+	# rehearsal menu is put back to none.
 	if scriptOp.par.Holdcard.eval() and target == 0:
 		target = _state['card']
 
@@ -167,14 +158,14 @@ def onCook(scriptOp):
 		_state["blend_from"] = _blended(scriptOp, now)
 		_state['blend_start'] = now
 		_state['card'] = target
-	_state['from_unity'] = from_unity
+	_state['from_hand'] = from_hand
 
 	pal, blend = _blended(scriptOp, now, with_progress=True)
 
 	chans = [
 		('card_id', float(_state['card'])),
 		('card_target', float(target)),
-		('card_from_unity', 1.0 if from_unity else 0.0),
+		('card_from_hand', 1.0 if from_hand else 0.0),
 		('blend', blend),
 	]
 	for role in ROLES:

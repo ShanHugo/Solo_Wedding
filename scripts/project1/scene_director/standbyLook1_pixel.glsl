@@ -1,6 +1,5 @@
-// Standby: the piece is waiting for the next visitor. Unity is showing its own
-// "start" screen and sending 000, so this is the whole of what the audience
-// outside sees. Deliberately almost nothing - the same cross as Act 1's church,
+// Standby: the piece is waiting for the next visitor (scene_director's
+// Sessionstandby), so this is all that is on screen between visitors. Deliberately almost nothing - the same cross as Act 1's church,
 // far below that act's brightness, breathing slowly so the room can tell the
 // installation is alive and not crashed.
 //

@@ -1,5 +1,5 @@
 TOP:comp
-tile 175 -925 130 90
+tile 175 -620 130 90
 flags =  parlanguage 0
 inputs
 {
