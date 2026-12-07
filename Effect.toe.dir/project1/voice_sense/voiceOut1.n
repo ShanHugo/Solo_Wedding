@@ -1,0 +1,9 @@
+CHOP:null
+tile 175 -345 130 90
+flags =  parlanguage 0
+inputs
+{
+0 	voiceState1
+}
+color 0.669186 0.669767 0.670446 
+end

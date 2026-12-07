@@ -3,7 +3,7 @@
    rate = 60
    start = 0
    tracklength = 1
-   tracks = 12
+   tracks = 13
    {
       name = bloomStrength
       data_rle = 0 
@@ -14,26 +14,30 @@
    }
    {
       name = sceneHeat
-      data_rle = 0.149973 
+      data_rle = 0 
    }
    {
       name = subjectHeat
-      data_rle = 0.299945 
+      data_rle = 0 
    }
    {
       name = flameSize
-      data_rle = 4.71188e-05 
+      data_rle = 0 
    }
    {
       name = flameGain
-      data_rle = 4.71188e-05 
+      data_rle = 0 
    }
    {
       name = flameStability
-      data_rle = 6.03301e-05 
+      data_rle = 0.2 
    }
    {
       name = vowBoost
+      data_rle = 0 
+   }
+   {
+      name = shoutRed
       data_rle = 0 
    }
    {

@@ -98,6 +98,22 @@ MediaPipe（`bodySegment1` 只在這個開關為真時提早 return，關掉就�
 畫面由 `card_visual/cardDeck1`（GLSL）繪製。若體驗者一直沒抽，第二句開始 3 秒後牌槽仍會依台詞鎖定
 （`cardLockState1` 的 `Lockmode`），燭火維持預設的暖色。排練時可用 `Manualcard` 直接指定。
 
+### 聲音（麥克風）
+
+`/project1/voice_sense` 讀電腦預設的麥克風，整理成 `voiceOut1` 的
+`volume`（0–1 音量）、`speaking`、`shout`（0–1 吶喊），各幕只讀這裡。之後若改由 Plugdata 用 OSC
+送音量，只要在 `voiceState1` 加一個來源，不用改各幕。
+
+- **第一幕**：唸誓詞時心跳線隨音量起伏，一開口就跳一下，越大聲跳得越快越大，十字光也跟著變亮。
+  身體動作仍可驅動（`pulseValue1` 的 `Pulsesource`：聲音／身體／取較強者）。
+- **第二幕**：「我真的受不了了！」那一句吼得越大聲，畫面越紅、裂痕越多（只增不減，最後一句一起化開）。
+  10 秒沒人吼就自動升到中等強度。參數在 `feedingState1` 的 **Burst** 頁。
+- 環境底噪自動估計（最近 15 秒的第 20 百分位），喇叭放的 BGM 不會被當成人聲。
+
+**現場校準**（`voiceState1` 的 **Voice** 頁）：按 `Reset Peak`，正常講話後看 `peak_db`，
+把 `Louddb` 設成該值；再按一次、用力吼，把 `Shoutfulldb` 設成吼的值，`Shoutdb` 設在兩者之間。
+沒有麥克風時把 `Source` 改成 `test`，用 `Testdb` 模擬音量。
+
 ### 引導提示
 
 體驗者看的是 TD 的畫面，所以每個需要他做動作的步驟都有一行提示，在畫面底部置中淡入。
@@ -106,9 +122,11 @@ MediaPipe（`bodySegment1` 只在這個開關為真時提早 return，關掉就�
 
 | 幕 | 提示 | 什麼時候算做到 |
 |---|---|---|
+| 一 | 對著麥克風，唸出誓詞 | 累計說話 1.5 秒（`voiceOut1` 的 `speaking`） |
 | 一 | 雙手在胸前合十 | `handPose1` 的 `hands_joined_strict` |
 | 二 | 伸手捏起碗裡的光 | `feedingState1` 開始 `carrying` |
 | 二 | 把光送到嘴邊 | 餵食次數增加 |
+| 二 | 大聲喊出「我真的受不了了！」 | 偵測到吶喊 |
 | 二 | 雙手慢慢往下壓 | 烏雲散去（爆發維持 `Burstholdseconds` 後才開始計時） |
 | 三 | 伸手捏起一張牌 | 抽到牌 |
 | 三 | 把牌放進桌上的牌槽 | 牌鎖定 |

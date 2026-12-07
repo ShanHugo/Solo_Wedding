@@ -6,4 +6,7 @@ pages 2 FeedingState Burst
 772804879 Burstmode "What Floods The Screen Red" 1 1 0 0 1 1 1 2 0 both "" Burst 4097 3 both "Either the feeds or the line" feed "Feed count only" line "Subtitle line only" 3
 772804866 Burstonline "Act 2 Line That Floods The Screen" 1 1 0 1 1 1 4 2 3 "" "" Burst 4
 772804865 Burstlinedelay "Delay After That Line Starts (s)" 1 1 0 0 1 1 20 2 0 "" "" Burst 5
+772804865 Burststart "Outburst Before Any Shout" 1 1 0 0 1 1 1 2 0.25 "" "" Burst 6
+772804865 Shoutwaitseconds "Wait For A Shout (s)" 1 1 0 0 1 1 25 2 10 "" "" Burst 7
+772804865 Quietlevel "Outburst If Nobody Shouts" 1 1 0 0 1 1 1 2 0.65 "" "" Burst 8
 ?

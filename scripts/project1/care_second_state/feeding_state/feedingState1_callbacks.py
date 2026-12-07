@@ -18,6 +18,12 @@ Outputs:
   feeding_count      - total number of completed feeds this run
   feeding_warmth     - cumulative 0..1 warmth, permanently nudged up per feed,
                         never resets on its own (persists across the whole scene)
+  burst_line         - 1.0 once 「我真的受不了了！」 has set off the outburst
+  burst_level        - 0..1 how hard it lands: the visitor shouts the line, and
+                        the loudest they have been sets how red the screen goes
+                        and how far it cracks. If nobody shouts it still builds
+                        to Quietlevel after Shoutwaitseconds
+  shouted            - 1.0 once a shout has been heard
 
 me - this DAT
 scriptOp - the OP which is cooking
@@ -34,6 +40,7 @@ ACTIVE_SCENE_INDICES = (1,)  # Act 2 only - handGrab1 stays live through Act 3
                               # even though the bowl/mouth visuals are long gone
 WEARY_PATH = '/project1/care_second_state/feeding_state/wearinessState1'
 LINETRACK_PATH = '/project1/scene_director/lineTrack1'
+VOICE_PATH = '/project1/voice_sense/voiceOut1'
 EFFECTCTRL_PATH = '/project1/effect_controller/effectController1'
 # bowlMarker1/mouthLight1's fillalpha both multiply by (1.0 - weary), so once
 # weary kicks in (feeding_count > Weariedafterfeed) the light points go fully
@@ -49,6 +56,10 @@ _state = {
 	'feeding_warmth': 0.0,
 	'line_burst': False,
 	'line_burst_at': None,
+	'burst_level': 0.0,
+	'burst_since': None,
+	'shouted': False,
+	'last_time': None,
 }
 
 
@@ -79,7 +90,46 @@ def onSetupParameters(scriptOp: scriptCHOP):
 	p[0].val = 0.0
 	p[0].normMin = 0.0
 	p[0].normMax = 20.0
+	p = page.appendFloat('Burststart', label='Outburst Before Any Shout')
+	p[0].default = 0.25
+	p[0].val = 0.25
+	p = page.appendFloat('Shoutwaitseconds', label='Wait For A Shout (s)')
+	p[0].default = 10.0
+	p[0].val = 10.0
+	p[0].normMin = 0.0
+	p[0].normMax = 25.0
+	p = page.appendFloat('Quietlevel', label='Outburst If Nobody Shouts')
+	p[0].default = 0.65
+	p[0].val = 0.65
 	return
+
+
+def _voice(name):
+	o = op(VOICE_PATH)
+	c = o[name] if o is not None else None
+	return c.eval() if c is not None else 0.0
+
+
+def _update_burst_level(scriptOp, line):
+	"""Only ever rises within the act: the crack cannot un-crack."""
+	now = absTime.seconds
+	dt = 0.0 if _state['last_time'] is None else max(0.0, min(0.1, now - _state['last_time']))
+	_state['last_time'] = now
+	if _state['burst_since'] is None:
+		_state['burst_since'] = now
+	start = scriptOp.par.Burststart.eval()
+	target, rate = start, 1.5
+	if line == int(scriptOp.par.Burstonline.eval()):
+		shout = _voice('shout')
+		if shout > 0.1:
+			_state['shouted'] = True
+		target = start + (1.0 - start) * shout
+	if not _state['shouted'] and now - _state['burst_since'] >= scriptOp.par.Shoutwaitseconds.eval():
+		quiet = scriptOp.par.Quietlevel.eval()
+		if quiet > target:
+			target, rate = quiet, 0.15
+	if target > _state['burst_level']:
+		_state['burst_level'] = min(target, _state['burst_level'] + rate * dt)
 
 
 def onPulse(par):
@@ -110,6 +160,9 @@ def onCook(scriptOp: scriptCHOP):
 		_state['feeding_warmth'] = 0.0
 		_state['line_burst'] = False
 		_state['line_burst_at'] = None
+		_state['burst_level'] = 0.0
+		_state['burst_since'] = None
+		_state['shouted'] = False
 		w = op(WEARY_PATH)
 		if w is not None:
 			w.store('weary_cached', 0.0)
@@ -120,6 +173,7 @@ def onCook(scriptOp: scriptCHOP):
 	# by inflating feeding_count: that count is the visitor's real number of feeds
 	# and must not start lying about it (and it also scales the recoil).
 	_burst_mode = str(scriptOp.par.Burstmode.eval()) if hasattr(scriptOp.par, 'Burstmode') else 'feed'
+	_line = 0
 	if is_active_scene and _burst_mode in ('line', 'both'):
 		_lt = op(LINETRACK_PATH)
 		_a = _lt['td_act'] if _lt is not None else None
@@ -139,6 +193,11 @@ def onCook(scriptOp: scriptCHOP):
 	# this gate it stayed published across Act 1 and Act 3 from the previous run
 	_burst_now = bool(is_active_scene and _state['line_burst'])
 	scriptOp.store('burst_pub', 1.0 if _burst_now else 0.0)
+	if _burst_now:
+		_update_burst_level(scriptOp, _line)
+	_level = _state['burst_level'] if _burst_now else 0.0
+	scriptOp.store('burst_level_pub', _level)
+	scriptOp.store('shouted_pub', 1.0 if _state['shouted'] else 0.0)
 
 	weary_op = op(WEARY_PATH)
 	weary_cached = weary_op.fetch('weary_cached', 0.0) if weary_op is not None else 0.0
@@ -153,6 +212,8 @@ def onCook(scriptOp: scriptCHOP):
 			('feeding_count', float(_state['feeding_count'])),
 			('feeding_warmth', _state['feeding_warmth']),
 			('burst_line', 1.0 if _burst_now else 0.0),
+			('burst_level', _level),
+			('shouted', 1.0 if _state['shouted'] else 0.0),
 		]:
 			chan = scriptOp.appendChan(name)
 			chan[0] = val
@@ -219,6 +280,8 @@ def onCook(scriptOp: scriptCHOP):
 		('feeding_count', float(_state['feeding_count'])),
 		('feeding_warmth', _state['feeding_warmth']),
 		('burst_line', 1.0 if _burst_now else 0.0),
+		('burst_level', _level),
+		('shouted', 1.0 if _state['shouted'] else 0.0),
 	]:
 		chan = scriptOp.appendChan(name)
 		chan[0] = val

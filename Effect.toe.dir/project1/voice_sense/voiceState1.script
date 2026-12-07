@@ -1,0 +1,32 @@
+1
+{
+   rate = 60
+   start = 0
+   tracklength = 1
+   tracks = 6
+   {
+      name = db
+      data_rle = -90 
+   }
+   {
+      name = floor_db
+      data_rle = -50 
+   }
+   {
+      name = volume
+      data_rle = 0 
+   }
+   {
+      name = speaking
+      data_rle = 0 
+   }
+   {
+      name = shout
+      data_rle = 0 
+   }
+   {
+      name = peak_db
+      data_rle = -90 
+   }
+
+}

@@ -8,12 +8,12 @@ It calls itself (this text comes from the caller and may be a lie):
     MCP CLI Proxy
 
 Facts the caller cannot fake:
-    Client ID:      -v5PbQx_mzr9
+    Client ID:      B1sJ6eUD0tl-
     Sends code to:  127.0.0.1:24299
 
 Only allow this if you just started this application yourself.
 
-Expires in 298 s."
+Expires in 296 s."
 type 0 multiline
 wordwrap 0 on
 callbacks 0 dialog_callbacks

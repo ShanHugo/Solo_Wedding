@@ -1,5 +1,5 @@
 ?
-pages 1 Pulse
+pages 2 Pulse Voice
 772804865 Baseline "Idle Baseline Level" 1 1 0 0 1 1 0.3 2 0.03 "" "" Pulse 0
 772804865 Baselineactivityboost "Baseline Lift From Activity" 1 1 0 0 1 1 0.3 2 0.06 "" "" Pulse 1
 772804865 Spikeamp "Beat Spike Amplitude" 1 1 0 0 1 1 1 2 1 "" "" Pulse 2
@@ -27,4 +27,7 @@ pages 1 Pulse
 772804879 Movementsource "Which Body Part Drives The Heartbeat" 1 1 0 0 1 1 1 2 0 torso "" Pulse 4097 3 torso "Upper body (reliable in a close framing)" wrist "Wrists (needs hands in frame)" auto "Wrists when confident, else upper body" 24
 772804865 Torsodeadzone "Upper-Body Noise Floor (shoulder widths)" 1 1 0 0 1 1 0.2 2 0.02 "" "" Pulse 25
 772804865 Torsoscale "Upper-Body Movement For A Full Beat (shoulder widths)" 1 1 0 0.02 1 1 1 2 0.18 "" "" Pulse 26
+772804879 Pulsesource "What Drives The Heartbeat" 1 1 0 0 1 1 1 2 0 both "" Voice 4097 3 both "Voice or body, whichever is stronger" voice "Voice only" body "Body movement only" 27
+772804865 Voicewave "Line Swell At Full Volume" 1 1 0 0 1 1 1.5 2 0.6 "" "" Voice 28
+772804865 Voiceminperiod "Fastest Beat Interval At Full Volume (s)" 1 1 0 0.3 1 1 3 2 0.9 "" "" Voice 29
 ?

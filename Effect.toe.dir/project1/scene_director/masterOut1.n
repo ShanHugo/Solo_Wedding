@@ -1,6 +1,6 @@
 TOP:null
 tile 1950 0 130 90
-flags =  viewer 1 parlanguage 0
+flags =  picked on current on viewer 1 parlanguage 0
 inputs
 {
 0 	standbyCross1

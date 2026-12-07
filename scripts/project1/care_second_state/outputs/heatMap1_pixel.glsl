@@ -12,6 +12,7 @@ uniform vec3  uChest;      // chest x, y (uv, bottom-up), extra heat
 uniform vec4  uHands;      // hands x, y, extra heat (0 when no hands), radius
 uniform vec4  uHead;       // head x, y, extra heat, radius
 uniform vec4  uZone;       // chest radius, local lead, room lag, unused
+uniform float uShout;      // effect_controller shoutRed: how hard 「我真的受不了了！」 was shouted
 out vec4 fragColor;
 
 float hotZone(vec2 uv, vec2 centre, float strength, float radius)
@@ -49,5 +50,12 @@ void main()
     float idx = clamp(mix(env, subj, mask), 0.0, 1.0);
     // sample texel centres only: u = 1.0 would wrap back to the cold end
     vec3 th = texture(sTD2DInputs[2], vec2(0.5 / 256.0 + idx * (255.0 / 256.0), 0.5)).rgb;
+    // the outburst: the ramp tops out at white-hot, which made the loudest shout the
+    // palest picture. It goes red instead - figure darker than the room, cracks pale.
+    vec3 red = mix(vec3(0.35, 0.0, 0.02), vec3(0.88, 0.07, 0.04), smoothstep(0.35, 0.9, env));
+    red *= 1.0 + 0.5 * n;
+    red = mix(red, vec3(0.36, 0.0, 0.03) * (1.0 + 0.8 * local), 0.75 * mask);
+    red = mix(red, vec3(1.0, 0.92, 0.84), smoothstep(0.12, 0.5, lum));
+    th = mix(th, red, clamp(uShout, 0.0, 1.0));
     fragColor = TDOutputSwizzle(vec4(th, 1.0));
 }

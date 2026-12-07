@@ -1,0 +1,9 @@
+CHOP:analyze
+tile 350 -150 130 90
+flags =  viewer 1 parlanguage 0
+inputs
+{
+0 	micHighpass1
+}
+color 0.67 0.67 0.67 
+end

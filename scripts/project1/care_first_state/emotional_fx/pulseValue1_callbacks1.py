@@ -11,6 +11,11 @@ at all - not even a slow idle one. A continuous low-amplitude wobble runs
 under everything so the line never looks totally dead, like a music
 player's level display.
 
+The visitor reads the vows aloud, and their voice (voice_sense) drives the
+line as well: it swells with the volume, beats the moment they start to
+speak, and beats faster and bigger the louder they are. Pulsesource picks
+voice, body, or whichever of the two is stronger.
+
 Outputs:
   pulse            - 0..1 instantaneous waveform value (idle wobble, or a
                       P-QRS-T spike during a beat)
@@ -31,6 +36,7 @@ import random
 
 POSE_PATH = '/project1/care_first_state/chest_alignment/poseTrack1'
 SWITCH_PATH = '/project1/scene_director/switchScene1'
+VOICE_PATH = '/project1/voice_sense/voiceOut1'
 ACTIVE_SCENE_INDICES = (0,)  # Act 1 only - the heartbeat/ECG is only ever shown there
 
 OUTPUT_CHANS = ('pulse', 'pulse_prev', 'activity', 'ripple_progress', 'last_beat_amp')
@@ -91,12 +97,29 @@ _state = {
 	'spike_start': None,
 	'spike_amp_scale': 1.0,
 	'prev_pulse': 0.0,
+	'voice': 0.0,             # voice level, quick to rise and slow to fall
 	'peak_t': 0.32,           # fraction-of-beat where the true peak sits, found once per beat
 	'peak_val': 1.0,          # the true shape() value there
 }
 
 
 def onSetupParameters(scriptOp):
+	page = scriptOp.appendCustomPage('Voice')
+	p = page.appendMenu('Pulsesource', label='What Drives The Heartbeat')
+	p[0].menuNames = ['both', 'voice', 'body']
+	p[0].menuLabels = ['Voice or body, whichever is stronger', 'Voice only', 'Body movement only']
+	p[0].default = 'both'
+	p[0].val = 'both'
+	p = page.appendFloat('Voicewave', label='Line Swell At Full Volume')
+	p[0].default = 0.6
+	p[0].val = 0.6
+	p[0].normMin = 0.0
+	p[0].normMax = 1.5
+	p = page.appendFloat('Voiceminperiod', label='Fastest Beat Interval At Full Volume (s)')
+	p[0].default = 0.9
+	p[0].val = 0.9
+	p[0].normMin = 0.3
+	p[0].normMax = 3.0
 	page = scriptOp.appendCustomPage('Pulse')
 	p = page.appendFloat('Baseline', label='Idle Baseline Level')
 	p[0].default = 0.03
@@ -238,6 +261,29 @@ def onSetupParameters(scriptOp):
 # onCook, broken into one function per concern so a future change to one
 # stays local instead of risking the others
 # ---------------------------------------------------------------------------
+
+def _voice(name):
+	o = op(VOICE_PATH)
+	c = o[name] if o is not None else None
+	return c.eval() if c is not None else 0.0
+
+
+def _update_voice(scriptOp, now, dt):
+	"""Eases _state['voice'] and brings the next beat forward when the visitor
+	starts to speak."""
+	level = 0.0 if str(scriptOp.par.Pulsesource.eval()) == 'body' else _voice('volume')
+	was = _state['voice']
+	_state['voice'] = max(level, was - dt * 0.8)
+	if was < 0.15 <= _state['voice']:
+		if _state['last_beat'] is None or now - _state['last_beat'] > 0.6:
+			_state['next_beat_time'] = now
+
+
+def voice_wave(scriptOp, t):
+	"""The voice's swell on the line at time t; ecgHistory1 replays it too."""
+	carrier = 0.6 * abs(math.sin(t * 17.0)) + 0.4 * abs(math.sin(t * 27.0 + 0.8))
+	return _state['voice'] * scriptOp.par.Voicewave.eval() * carrier
+
 
 def _is_active_scene():
 	sw = op(SWITCH_PATH)
@@ -407,6 +453,9 @@ def _maybe_trigger_beat(scriptOp, now, activity):
 	response_gamma = max(0.2, scriptOp.par.Activityresponsecurve.eval())
 	activity_curved = activity ** response_gamma
 	base_period = idle_period - activity_curved * (idle_period - min_period)
+	if _state['voice'] > 0.0:
+		voiced = idle_period - _state['voice'] * (idle_period - scriptOp.par.Voiceminperiod.eval())
+		base_period = max(0.1, min(base_period, voiced))
 
 	min_activity = scriptOp.par.Minactivityforbeat.eval()
 	if activity < min_activity:
@@ -457,6 +506,7 @@ def _maybe_trigger_beat(scriptOp, now, activity):
 			else:
 				amp_drive = 0.0
 			_state['beat_wrist_y'] = _state.get('wrist_y_now')
+		amp_drive = max(amp_drive, _state['voice'])
 		base_amp = amp_min + amp_drive * (amp_max - amp_min)
 		_state['spike_amp_scale'] = max(0.05, base_amp * random.uniform(1.0 - amp_jitter, 1.0 + amp_jitter))
 		_state['peak_t'], _state['peak_val'] = _find_peak()
@@ -487,7 +537,7 @@ def _render_pulse(scriptOp, now, activity):
 		math.sin(now * 5.1 + 0.7) * 0.3 +
 		math.sin(now * 8.3 + 2.1) * 0.3
 	) * wobble_amp
-	pulse = max(0.0, baseline + wobble)
+	pulse = max(0.0, baseline + wobble + voice_wave(scriptOp, now))
 
 	ripple_dur = max(0.1, scriptOp.par.Rippleduration.eval())
 	if _state['spike_start'] is not None:
@@ -541,14 +591,16 @@ def onCook(scriptOp):
 	_state['prev_time'] = now
 
 	found = _update_activity(scriptOp, now, dt)
-	activity = max(0.0, min(1.0, _state['activity']))
+	_update_voice(scriptOp, now, dt)
+	body = 0.0 if str(scriptOp.par.Pulsesource.eval()) == 'voice' else _state['activity']
+	activity = max(0.0, min(1.0, max(body, _state['voice'])))
 
 	# no person detected at all - this is meant to be a DIRECT reading of
 	# body activity, so no body means no heartbeat, not a fake idle rate.
 	# don't advance last_beat while absent, so the moment tracking resumes
 	# it reads as overdue and beats right away rather than waiting out a
 	# stale idle_period countdown that kept ticking while nobody was there
-	if not found:
+	if not found and _state['voice'] <= 0.0:
 		_emit(scriptOp, pulse=0.0, pulse_prev=_state['prev_pulse'], activity=0.0, ripple_progress=1.0, last_beat_amp=0.0)
 		_state['prev_pulse'] = 0.0
 		return

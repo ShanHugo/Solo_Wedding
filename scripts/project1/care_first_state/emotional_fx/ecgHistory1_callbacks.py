@@ -37,7 +37,7 @@ def _pulse_at(t_query, pv, mod, st):
 	replayed against its live module state. mod/st are hoisted out of the caller's
 	loop; looking them up per sample was most of this function's cost."""
 	activity = pv['activity'].eval()
-	pulse = pv.par.Baseline.eval() + activity * pv.par.Baselineactivityboost.eval()
+	pulse = pv.par.Baseline.eval() + activity * pv.par.Baselineactivityboost.eval() + mod.voice_wave(pv, t_query)
 	if st.get('spike_start') is not None:
 		sdt = t_query - st['spike_start']
 		total = max(0.05, pv.par.Spikewidth.eval())
@@ -76,6 +76,9 @@ def onCook(scriptOp):
 	hist = _state['history']
 	last_t = hist[-1][0] if hist else None
 
+	# a voice draws the line even before the camera has found its owner
+	if pv is not None and not found:
+		found = pv['activity'].eval() > 0.0
 	if not found or pv is None:
 		hist.append((now, 0.0))
 	else:

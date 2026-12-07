@@ -6,11 +6,11 @@
    tracks = 9
    {
       name = elapsed_seconds
-      data_rle = 121.317 
+      data_rle = 202.683 
    }
    {
       name = time_remaining
-      data_rle = 58.6833 
+      data_rle = 0 
    }
    {
       name = scene1_active
@@ -18,15 +18,15 @@
    }
    {
       name = scene2_active
-      data_rle = 1 
-   }
-   {
-      name = scene3_active
       data_rle = 0 
    }
    {
-      name = active_scene_index
+      name = scene3_active
       data_rle = 1 
+   }
+   {
+      name = active_scene_index
+      data_rle = 2 
    }
    {
       name = next_scene_index
@@ -38,7 +38,7 @@
    }
    {
       name = scene_elapsed_seconds
-      data_rle = 41.3167 
+      data_rle = 22.6833 
    }
 
 }

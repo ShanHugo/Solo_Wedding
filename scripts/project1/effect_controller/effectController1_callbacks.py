@@ -7,7 +7,7 @@ Controller"): the one place that turns the existing act state into the few named
 this node changes no pixels.
 
   S1  sceneReveal, bloomStrength  - rise with Act 1's progress; hands joined at the
-									chest (the vow) lifts bloom on top
+									chest, or the vows read aloud, lift bloom on top
   S2  sceneHeat, subjectHeat      - follow the feed count: cold -> +Heatperfeed per
 									feed -> Heatburst once weary (3rd feed); pressing
 									the clouds down cools it toward Presscooled. The
@@ -32,6 +32,7 @@ FEED_PATH = '/project1/care_second_state/feeding_state/feedingState1'
 WEARY_PATH = '/project1/care_second_state/feeding_state/wearinessState1'
 PHASE_PATH = '/project1/care_third_state/card_sense/act3PhaseState1'
 EMBRACE_PATH = '/project1/care_third_state/embrace_sense/embraceState1'
+VOICE_PATH = '/project1/voice_sense/voiceOut1'
 KINTSUGI_PATH = '/project1/care_third_state/card_visual/kintsugiDraw1'
 
 SMOOTHED = ('bloomStrength', 'sceneReveal', 'sceneHeat', 'subjectHeat',
@@ -41,7 +42,7 @@ MANUAL_PAR = {'bloomStrength': 'Bloomstrength', 'sceneReveal': 'Scenereveal',
 			  'flameSize': 'Flamesize', 'flameGain': 'Flamegain',
 			  'flameStability': 'Flamestability'}
 
-_state = {'values': {n: 0.0 for n in SMOOTHED}, 'last_time': None, 'vow': 0.0, 'gold': 0.0}
+_state = {'values': {n: 0.0 for n in SMOOTHED}, 'last_time': None, 'vow': 0.0, 'gold': 0.0, 'shout': 0.0}
 
 
 def _clamp(v, lo=0.0, hi=1.0):
@@ -65,7 +66,7 @@ def s1_targets(progress, vow, par):
 	return {'sceneReveal': reveal, 'bloomStrength': bloom}
 
 
-def s2_targets(feed_count, relief, par, line_burst=False, feed_may_burst=True):
+def s2_targets(feed_count, relief, par, line_burst=False, feed_may_burst=True, burst_level=1.0):
 	# line_burst: Act 2 reached 「我真的受不了了！」 - the red flood belongs to that
 	# line, so it fires whether or not the feed count got there (feedingState1
 	# publishes the flag as burst_pub)
@@ -74,7 +75,12 @@ def s2_targets(feed_count, relief, par, line_burst=False, feed_may_burst=True):
 	# the screen red during line 2, and relief had cleared it again before
 	# 「我真的受不了了！」 arrived, so the line played on a calm picture.
 	if (feed_may_burst and feed_count >= par['Feedstoburst']) or line_burst:
-		heat = par['Heatburst'] + (par['Presscooled'] - par['Heatburst']) * _clamp(relief)
+		peak = par['Heatburst']
+		if line_burst:
+			# the louder the line is shouted, the hotter - never cooler than the feeds left it
+			peak = par['Heatshoutmin'] + (par['Heatshoutmax'] - par['Heatshoutmin']) * _clamp(burst_level)
+			peak = max(peak, par['Heatcold'] + par['Heatperfeed'] * min(3, max(0, feed_count)))
+		heat = peak + (par['Presscooled'] - peak) * _clamp(relief)
 		subject = heat
 	else:
 		heat = par['Heatcold'] + par['Heatperfeed'] * max(0, feed_count)
@@ -100,6 +106,9 @@ def onSetupParameters(scriptOp):
 			('Heatcold', 'S2 Heat Before Any Feed', 0.15),
 			('Heatperfeed', 'S2 Heat Added Per Feed', 0.15),
 			('Heatburst', 'S2 Heat At The Burst', 0.9),
+			('Heatshoutmin', 'S2 Heat At The Line, Silent', 0.6),
+			('Heatshoutmax', 'S2 Heat At The Line, Full Shout', 0.9),
+			('Voicevow', 'S1 How Much The Voice Counts As Vowing', 1.0),
 			('Presscooled', 'S2 Heat Once Fully Pressed Down', 0.35),
 			('Subjectlead', 'S2 Subject Warmer Than Room By', 0.15),
 			('Flameember', 'S3 Flame Before Card Lands', 0.1),
@@ -147,15 +156,17 @@ def onCook(scriptOp):
 	par = {p.name: p.eval() for p in scriptOp.customPars}
 	targets = {n: 0.0 for n in SMOOTHED}
 	vow_target = 0.0
+	shout_target = 0.0
 	ignite = 0.0
 	try:
 		sw = op(SWITCH_PATH)
 		act = int(round(sw.par.index.eval())) if sw is not None else 0
 		if act == 0:
-			vow_target = _clamp(_read(HAND_PATH, 'hands_joined_strict'))
+			vow_target = _clamp(max(_read(HAND_PATH, 'hands_joined_strict'),
+									par['Voicevow'] * _read(VOICE_PATH, 'volume')))
 			dur = op(TIMER_PATH).par.Scene1duration.eval() if op(TIMER_PATH) is not None else 150.0
 			progress = _read(TIMER_PATH, 'scene_elapsed_seconds') / max(1.0, dur)
-			targets.update(s1_targets(progress, _read(HAND_PATH, 'hands_joined_strict'), par))
+			targets.update(s1_targets(progress, vow_target, par))
 		elif act == 1:
 			fs = op(FEED_PATH)
 			count = int(round(fs.fetch('feed_count_pub', 0.0))) if fs is not None else 0
@@ -163,7 +174,11 @@ def onCook(scriptOp):
 			feed_may_burst = True
 			if fs is not None and hasattr(fs.par, 'Burstmode'):
 				feed_may_burst = str(fs.par.Burstmode.eval()) in ('feed', 'both')
-			targets.update(s2_targets(count, _read(WEARY_PATH, 'relief'), par, burst_line, feed_may_burst))
+			level = fs.fetch('burst_level_pub', 1.0) if fs is not None else 1.0
+			if burst_line:
+				# red with the shout, gone again as the clouds are pressed away
+				shout_target = _clamp((level - 0.25) / 0.75) * (1.0 - _clamp(_read(WEARY_PATH, 'relief')))
+			targets.update(s2_targets(count, _read(WEARY_PATH, 'relief'), par, burst_line, feed_may_burst, level))
 		elif act == 2:
 			es = op(EMBRACE_PATH)
 			hp = getattr(es.par, 'Holdseconds', None) if es is not None else None
@@ -195,6 +210,8 @@ def onCook(scriptOp):
 	tau_vow = 0.25 if vow_target > _state['vow'] else 1.0
 	_state['vow'] = _settle(_state['vow'] + (vow_target - _state['vow']) * (1.0 - math.exp(-dt / tau_vow)))
 	scriptOp.appendChan('vowBoost')[0] = _state['vow']
+	_state['shout'] = _settle(_state['shout'] + (shout_target - _state['shout']) * (1.0 - math.exp(-dt / 0.4)))
+	scriptOp.appendChan('shoutRed')[0] = _state['shout']
 	scriptOp.appendChan('flameIgnite')[0] = ignite
 	for n, pn in (('textScale', 'Textscale'), ('textOffsetx', 'Textoffsetx'), ('textOffsety', 'Textoffsety')):
 		scriptOp.appendChan(n)[0] = par[pn]

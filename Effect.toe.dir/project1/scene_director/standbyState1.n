@@ -1,5 +1,5 @@
 CHOP:script
 tile 700 -900 130 90
-flags =  picked on current on parlanguage 0
+flags =  parlanguage 0
 color 0.668981 0.669709 0.670558 
 end

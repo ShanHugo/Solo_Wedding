@@ -1,6 +1,6 @@
 COMP:base
 v 485.089 410.387 0.312632
-tile 830 0 160 130
+tile 1030 0 160 130
 flags =  parlanguage 0
 color 0.67 0.67 0.67 
 end

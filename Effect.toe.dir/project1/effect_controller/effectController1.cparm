@@ -23,4 +23,7 @@ pages 2 Cues Manual
 772804865 Textoffsetx Textoffsetx 1 1 0 0 1 1 1 2 0 "" "" Manual 20
 772804865 Textoffsety Textoffsety 1 1 0 0 1 1 1 2 0 "" "" Manual 21
 772804865 Goldfillseconds "S3 Seconds From Embrace To Full Flame" 1 1 0 0 1 1 1 2 5 "" "" Cues 22
+772804865 Heatshoutmin "S2 Heat At The Line, Silent" 1 1 0 0 1 1 1 2 0.6 "" "" Cues 23
+772804865 Heatshoutmax "S2 Heat At The Line, Full Shout" 1 1 0 0 1 1 1 2 0.9 "" "" Cues 24
+772804865 Voicevow "S1 How Much The Voice Counts As Vowing" 1 1 0 0 1 1 1 2 1 "" "" Cues 25
 ?

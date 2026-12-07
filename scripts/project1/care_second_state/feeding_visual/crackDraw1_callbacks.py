@@ -55,6 +55,7 @@ FEED_PATH = '/project1/care_second_state/feeding_state/feedingState1'
 # It used to fire on the rising edge of 'recoil', which collapsed a
 # jump of 2+ into a single step. Read from storage, not the channel -
 # feedingState1 is in a cook loop with wearinessState1 (see that node).
+SHOUT_HITS = 5             # how many times a full shout spreads the crack
 HEAL_AFTER_HITS = 3        # only once the crack has spread this many times does
                             # pressing the clouds down also fade the crack
 
@@ -375,7 +376,8 @@ def onCook(scriptOp):
 		if fs is not None and hasattr(fs.par, 'Burstmode'):
 			feed_may_burst = str(fs.par.Burstmode.eval()) in ('feed', 'both')
 		if burst:
-			target = max(target, int(round(escalate)))
+			# louder shout, deeper crack; level only rises, so it only ever spreads
+			target = int(round(1 + (SHOUT_HITS - 1) * max(0.0, min(1.0, fs.fetch('burst_level_pub', 0.0)))))
 		elif (not feed_may_burst) or target < thr:
 			# with Burstmode 'line' the cracks belong to the line alone: an
 			# extra feed must not start drawing them before the outburst.
@@ -418,7 +420,9 @@ def onCook(scriptOp):
 	base = 0.0
 	if _state['segments']:
 		base = PERSISTENT_ALPHA
-		if _state['hit_count'] >= HEAL_AFTER_HITS:
+		fs = op(FEED_PATH)
+		bursting = fs is not None and fs.fetch('burst_pub', 0.0) > 0.5
+		if bursting or _state['hit_count'] >= HEAL_AFTER_HITS:
 			# fade with actual pressing progress (relief), NOT weary_effective -
 			# weary_effective is 0 whenever weary itself hasn't turned on yet
 			# (feeding_count <= 3), which has nothing to do with whether the

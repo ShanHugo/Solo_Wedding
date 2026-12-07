@@ -44,4 +44,9 @@ vec7valuex 17 1 0.11
 vec7valuey 17 1 0.45
 vec7valuez 17 1 0.15
 vec7valuew 17 1 "1 - 0.85 * op('/project1/care_second_state/feeding_state/wearinessState1')['relief']"
+vec8name 0 uShout
+vec8valuex 17 1 op('/project1/effect_controller/effectOut1')['shoutRed']
+vec8valuey 0 1
+vec8valuez 0 1
+vec8valuew 0 1
 ?

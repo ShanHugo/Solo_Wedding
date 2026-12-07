@@ -6,15 +6,15 @@
    tracks = 3
    {
       name = focus
-      data_rle = 0 
-   }
-   {
-      name = glow_pulse
       data_rle = 1 
    }
    {
+      name = glow_pulse
+      data_rle = 1.1 
+   }
+   {
       name = vignette_alpha
-      data_rle = 0 
+      data_rle = 0.65 
    }
 
 }

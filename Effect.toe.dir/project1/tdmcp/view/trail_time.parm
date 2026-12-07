@@ -1,5 +1,5 @@
 ?
-wlength 0 3
+wlength 0 0.2
 setrate 0 on
 rate 16 60 me.time.rate
 timeslice 0 on

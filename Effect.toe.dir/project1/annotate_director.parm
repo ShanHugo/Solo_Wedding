@@ -9,7 +9,7 @@ ext0name 256 ""
 ext0promote 256 on
 parentshortcut 256 Annotate
 clone 17 "" "op.TDAnnotate.op('annotate', includeUtility=True)"
-Bodytext 67108928 ﻿"時間軸、與 Unity 的 OSC 同步、特效參數、三幕 BGM"
+Bodytext 67108928 ﻿"時間軸、特效參數、三幕 BGM、麥克風"
 Titletext 67108928 Director
 Version 67109184 1.0
 Bodymaxwidth 67109056 1000

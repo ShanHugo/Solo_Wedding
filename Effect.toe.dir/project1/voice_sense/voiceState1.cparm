@@ -1,0 +1,13 @@
+?
+pages 1 Voice
+772804879 Source "Voice Source" 1 1 0 0 1 1 1 2 0 mic "" Voice 4097 2 mic Microphone test "Test Level (no microphone)" 0
+772804865 Testdb "Test Level (dB)" 1 1 0 -90 1 1 0 2 -90 "" "" Voice 1
+772804865 Quietdb "Always Silence Below (dB)" 1 1 0 -80 1 1 -20 2 -50 "" "" Voice 2
+772804865 Louddb "Full Volume At (dB)" 1 1 0 -50 1 1 0 2 -20 "" "" Voice 3
+772804865 Shoutdb "Shout Starts At (dB)" 1 1 0 -50 1 1 0 2 -24 "" "" Voice 4
+772804865 Shoutfulldb "Full Shout At (dB)" 1 1 0 -30 1 1 0 2 -8 "" "" Voice 5
+772804865 Speakthreshold "Counts As Speaking Above Volume" 1 1 0 0 1 1 1 2 0.15 "" "" Voice 6
+772804865 Floormargin "Silence Sits This Far Above The Room (dB)" 1 1 0 0 1 1 20 2 8 "" "" Voice 7
+772804865 Floorwindow "Room Level Window (s)" 1 1 0 2 1 1 60 2 15 "" "" Voice 8
+772804869 Resetpeak "Reset Peak" 1 1 0 0 1 1 1 2 0 "" "" Voice 9
+?

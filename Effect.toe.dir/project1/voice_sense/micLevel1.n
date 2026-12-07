@@ -1,0 +1,9 @@
+CHOP:null
+tile 525 -150 130 90
+flags =  viewer 1 parlanguage 0
+inputs
+{
+0 	micRms1
+}
+color 0.669186 0.669767 0.670446 
+end
