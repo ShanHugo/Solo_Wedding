@@ -6,7 +6,7 @@
    tracks = 5
    {
       name = gain1
-      data_rle = 0 
+      data_rle = 0.175 
    }
    {
       name = gain2
@@ -14,11 +14,11 @@
    }
    {
       name = gain3
-      data_rle = 0.099575 
+      data_rle = 0 
    }
    {
       name = act
-      data_rle = 3 
+      data_rle = 1 
    }
    {
       name = fade

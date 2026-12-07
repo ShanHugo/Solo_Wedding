@@ -1,0 +1,9 @@
+CHOP:null
+tile 350 -345 130 90
+flags =  parlanguage 0
+inputs
+{
+0 	bgmRms1
+}
+color 0.67 0.67 0.67 
+end

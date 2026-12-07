@@ -6,7 +6,7 @@
    tracks = 3
    {
       name = armed
-      data_rle = 1 
+      data_rle = 0 
    }
    {
       name = press_depth

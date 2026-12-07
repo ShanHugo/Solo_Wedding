@@ -6,9 +6,11 @@ nothing else in the project has to know where the voice comes from. To take it
 from Plugdata later, add a source here - the acts do not change.
 
 The quiet end of the scale adapts: the 20th percentile of the last Floorwindow
-seconds is taken as the room's own level. Speech has gaps and music does not, so
-the BGM coming back through the microphone settles into the floor while a voice
-stays above it.
+seconds is taken as the room's own level. That alone does not catch the BGM: the
+laptop microphone gates itself to nothing, then lets the speakers through for a
+few seconds after every word. But TD knows how loud its own BGM is, and measured
+against that the leak sits 2-8 dB below it and a voice 5-17 dB above, so the BGM's
+level plus Bgmleakdb is also silence.
 
 Outputs:
   db        smoothed level, dBFS
@@ -25,6 +27,7 @@ scriptOp - the OP which is cooking
 import math
 
 LEVEL_PATH = '/project1/voice_sense/micLevel1'
+BGM_PATH = '/project1/voice_sense/bgmLevel1'
 
 _state = {
 	'db': -90.0,
@@ -33,6 +36,7 @@ _state = {
 	'last_sample': -1e9,
 	'room': -90.0,
 	'peak': -90.0,
+	'bgm': -90.0,
 }
 
 
@@ -53,10 +57,11 @@ def onSetupParameters(scriptOp):
 
 	add('Testdb', 'Test Level (dB)', -90.0, -90.0, 0.0)
 	add('Quietdb', 'Always Silence Below (dB)', -50.0, -80.0, -20.0)
-	add('Louddb', 'Full Volume At (dB)', -20.0, -50.0, 0.0)
-	add('Shoutdb', 'Shout Starts At (dB)', -24.0, -50.0, 0.0)
-	add('Shoutfulldb', 'Full Shout At (dB)', -8.0, -30.0, 0.0)
+	add('Louddb', 'Full Volume At (dB)', -25.0, -50.0, 0.0)
+	add('Shoutdb', 'Shout Starts At (dB)', -29.0, -50.0, 0.0)
+	add('Shoutfulldb', 'Full Shout At (dB)', -21.0, -40.0, 0.0)
 	add('Speakthreshold', 'Counts As Speaking Above Volume', 0.15, 0.0, 1.0)
+	add('Bgmleakdb', 'Silence Below The BGM Level Plus (dB)', -1.0, -30.0, 20.0)
 	add('Floormargin', 'Silence Sits This Far Above The Room (dB)', 8.0, 0.0, 20.0)
 	add('Floorwindow', 'Room Level Window (s)', 15.0, 2.0, 60.0)
 	page.appendPulse('Resetpeak', label='Reset Peak')
@@ -109,9 +114,17 @@ def onCook(scriptOp):
 		vals = sorted(v for _, v in hist)
 		_state['room'] = vals[int(len(vals) * 0.2)]
 
+	# straight up with the BGM, 12 dB/s down, so the gaps between notes do not open it
+	bgm = -90.0
+	bl = op(BGM_PATH)
+	if bl is not None and bl.numChans:
+		bgm = 20.0 * math.log10(max(3e-5, max(abs(c.eval()) for c in bl.chans())))
+	_state['bgm'] = max(bgm, _state['bgm'] - 12.0 * dt)
+
 	loud = par.Louddb.eval()
 	# capped: however noisy the room, a raised voice still registers
-	floor = min(loud - 8.0, max(par.Quietdb.eval(), _state['room'] + par.Floormargin.eval()))
+	floor = min(loud - 5.0, max(par.Quietdb.eval(), _state['room'] + par.Floormargin.eval(),
+								_state['bgm'] + par.Bgmleakdb.eval()))
 	volume = _ramp(_state['db'], floor, loud)
 	shout = _ramp(_state['db'], max(par.Shoutdb.eval(), floor), par.Shoutfulldb.eval())
 

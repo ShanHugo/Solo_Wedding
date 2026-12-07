@@ -10,19 +10,19 @@
    }
    {
       name = placed
-      data_rle = 0 
+      data_rle = 1 
    }
    {
       name = card_x
-      data_rle = 0.5 
+      data_rle = 0.359221 
    }
    {
       name = card_y
-      data_rle = 0.5 
+      data_rle = 0.635358 
    }
    {
       name = picked
-      data_rle = 0 
+      data_rle = 2 
    }
    {
       name = hover
@@ -30,7 +30,7 @@
    }
    {
       name = pick_fade
-      data_rle = 0 
+      data_rle = 1 
    }
    {
       name = hover1

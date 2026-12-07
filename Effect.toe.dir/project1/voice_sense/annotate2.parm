@@ -9,8 +9,8 @@ ext0name 256 ""
 ext0promote 256 on
 parentshortcut 256 Annotate
 clone 17 "" "op.TDAnnotate.op('annotate', includeUtility=True)"
-Bodytext 67108928 ﻿"音量換算成 volume / speaking / shout，各幕只讀 voiceOut1"
-Titletext 67108928 Voice
+Bodytext 67108928 ﻿"TD 正在播的 BGM 音量，用來分辨喇叭漏音"
+Titletext 67108928 BGM
 Version 67109184 1.0
 Bodymaxwidth 67109056 1000
 Backcolorr 67108945 0.45 "me.color[0] # node color [r]"
