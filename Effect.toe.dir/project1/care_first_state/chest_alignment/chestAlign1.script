@@ -6,11 +6,11 @@
    tracks = 4
    {
       name = chest_x
-      data_rle = 0.538068 
+      data_rle = 0.546955 
    }
    {
       name = chest_y
-      data_rle = 0.00853909 
+      data_rle = 0.250457 
    }
    {
       name = chest_alignment_score

@@ -6,11 +6,11 @@
    tracks = 6
    {
       name = db
-      data_rle = -89.9998 
+      data_rle = -90 
    }
    {
       name = floor_db
-      data_rle = -37.4726 
+      data_rle = -35.1962 
    }
    {
       name = volume
@@ -26,7 +26,7 @@
    }
    {
       name = peak_db
-      data_rle = -71.3291 
+      data_rle = -25.0831 
    }
 
 }

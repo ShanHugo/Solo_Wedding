@@ -6,11 +6,11 @@
    tracks = 16
    {
       name = card_id
-      data_rle = 2 
+      data_rle = 4 
    }
    {
       name = card_target
-      data_rle = 2 
+      data_rle = 4 
    }
    {
       name = card_from_hand
@@ -22,51 +22,51 @@
    }
    {
       name = edge_r
-      data_rle = 1 
+      data_rle = 0.14 
    }
    {
       name = edge_g
-      data_rle = 0.24 
+      data_rle = 0.3 
    }
    {
       name = edge_b
-      data_rle = 0.02 
-   }
-   {
-      name = mid_r
-      data_rle = 1 
-   }
-   {
-      name = mid_g
-      data_rle = 0.86 
-   }
-   {
-      name = mid_b
-      data_rle = 0.18 
-   }
-   {
-      name = core_r
-      data_rle = 1 
-   }
-   {
-      name = core_g
-      data_rle = 0.98 
-   }
-   {
-      name = core_b
-      data_rle = 0.72 
-   }
-   {
-      name = light_r
-      data_rle = 1 
-   }
-   {
-      name = light_g
       data_rle = 0.82 
    }
    {
+      name = mid_r
+      data_rle = 0.42 
+   }
+   {
+      name = mid_g
+      data_rle = 0.64 
+   }
+   {
+      name = mid_b
+      data_rle = 1 
+   }
+   {
+      name = core_r
+      data_rle = 0.86 
+   }
+   {
+      name = core_g
+      data_rle = 0.93 
+   }
+   {
+      name = core_b
+      data_rle = 1 
+   }
+   {
+      name = light_r
+      data_rle = 0.42 
+   }
+   {
+      name = light_g
+      data_rle = 0.58 
+   }
+   {
       name = light_b
-      data_rle = 0.24 
+      data_rle = 1 
    }
 
 }

@@ -14,15 +14,15 @@
    }
    {
       name = card_x
-      data_rle = 0.359221 
+      data_rle = 0.380667 
    }
    {
       name = card_y
-      data_rle = 0.635358 
+      data_rle = 0.284328 
    }
    {
       name = picked
-      data_rle = 2 
+      data_rle = 4 
    }
    {
       name = hover
