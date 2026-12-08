@@ -23,7 +23,7 @@ Registrationsfile 67109184 C:/Users/hugo/AppData/Local/Derivative/TDMCP/oauth_cl
 Logsfolder 67109184 C:/Users/hugo/AppData/Local/Derivative/TDMCP/logs
 Cachefolder 67109184 C:/Users/hugo/AppData/Local/Derivative/TDMCP/cache/13316
 Storagestatus 67109184 ""
-Connectedclients 67109184 "local-agent-mode-plugin:touchdesigner:tdmcp via tdmcp.mcpb 1.1.58 (now)"
+Connectedclients 67109184 "MCP CLI Proxy via tdmcp.mcpb 1.1.58 (now)"
 ext1object 0 ""
 ext1name 0 ""
 ext1promote 0 off

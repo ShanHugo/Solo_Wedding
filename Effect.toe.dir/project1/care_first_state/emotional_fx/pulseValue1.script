@@ -22,7 +22,7 @@
    }
    {
       name = last_beat_amp
-      data_rle = 0 
+      data_rle = 0.968622 
    }
 
 }

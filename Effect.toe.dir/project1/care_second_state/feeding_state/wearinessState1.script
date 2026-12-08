@@ -18,7 +18,7 @@
    }
    {
       name = relief
-      data_rle = 1 
+      data_rle = 0 
    }
    {
       name = recoil
@@ -26,7 +26,7 @@
    }
    {
       name = recoil_scale
-      data_rle = 0.333333 
+      data_rle = 1 
    }
    {
       name = table_transform

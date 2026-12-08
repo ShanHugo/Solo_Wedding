@@ -1,44 +1,44 @@
 65538
 4
-105
-105
+125
+125
 0
 0
 1
 1
 0
-105
-105
+125
+125
 0
 60
 chest_x
-0.532036
-0.000733078
+0.516344
+-0.000260949
 chest_y
-0.250639
--8.91089e-06
+-0.0517498
+-0.000192471
 chest_alignment_score
-0.0397668
--0.00195413
+0.348913
+-0.00168198
 body_found
 0.999999
 0
 {
    rate = 60
-   start = 105
+   start = 125
    tracklength = 1
    tracks = 4
    {
       name = chest_x
-      data_rle = 0.532036 
+      data_rle = 0.516344 
    }
    {
       name = chest_y
-      data_rle = 0.250639 
+      data_rle = -0.0517498 
    }
    {
       name = chest_alignment_score
-      data_rle = 0.0397668 
+      data_rle = 0.348913 
    }
    {
       name = body_found

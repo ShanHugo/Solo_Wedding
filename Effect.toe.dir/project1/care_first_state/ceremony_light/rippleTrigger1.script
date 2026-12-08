@@ -14,7 +14,7 @@
    }
    {
       name = split_progress
-      data_rle = 0 
+      data_rle = 0.125 
    }
    {
       name = split_p0
@@ -26,7 +26,7 @@
    }
    {
       name = split_p2
-      data_rle = 0 
+      data_rle = 0.25 
    }
    {
       name = split_p3

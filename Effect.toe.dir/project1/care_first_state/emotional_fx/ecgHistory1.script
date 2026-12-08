@@ -6,11 +6,11 @@
    tracks = 2
    {
       name = pulse
-      data_rle = @256 0 
+      data_rle = @256 0.03 
    }
    {
       name = valid
-      data_rle = @256 0 
+      data_rle = @256 1 
    }
 
 }

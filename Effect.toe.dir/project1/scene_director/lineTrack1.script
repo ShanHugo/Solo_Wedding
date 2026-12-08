@@ -6,11 +6,11 @@
    tracks = 4
    {
       name = td_act
-      data_rle = 3 
+      data_rle = 1 
    }
    {
       name = td_line
-      data_rle = 2 
+      data_rle = 3 
    }
    {
       name = td_bg
@@ -18,7 +18,7 @@
    }
    {
       name = td_code
-      data_rle = 321 
+      data_rle = 131 
    }
 
 }
